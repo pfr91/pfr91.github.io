@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paolo Francesco Scaramuzzino · Robotics for restricted-access environments</title>
+<meta name="description" content="Postdoctoral Research Fellow at CERN. I build robots that work where people’s access is restricted: an indoor airship, quadrupeds, a mini-robot swarm and a heavy-payload arm for the LHC experimental caverns.">
+<meta name="author" content="Paolo Francesco Scaramuzzino">
+<meta name="theme-color" content="#0F1110">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#0F1110}
+a{color:#EEECE6;text-decoration:none}a:hover{color:#FF6A3D}
+a:focus-visible,button:focus-visible{outline:2px solid #FF6A3D;outline-offset:3px}
+.btn:hover{color:#0F1110;filter:brightness(1.1)}
+.ghost:hover,.nav-btn:hover{border-color:#EEECE6!important;color:#EEECE6}
+.fig-thumb:hover .fig-frame{border-color:#5A6157!important}
+.fig-thumb:focus-visible{outline:2px solid #EEECE6;outline-offset:4px;border-radius:10px}
+.ch:hover .ct{color:#EEECE6}
+.pub:hover .pt{color:#FF6A3D}
+.rlab:hover{border-color:#FF6A3D!important;color:#FF6A3D!important}
+.rname{border-bottom:1px solid #3C423B;transition:border-color .15s,color .15s}.rname svg{color:#9A9C96}.rname:hover{border-bottom-color:#FF6A3D}.rname:hover svg{color:#FF6A3D}
+article:target{border-color:#FF6A3D!important}
+@media(max-width:700px){.rlab{font-size:11px!important;padding:3px 8px!important;gap:4px!important}}
+@media(max-width:980px){.clist{flex-direction:row!important;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}.clist>*{flex:0 0 260px!important;scroll-snap-align:start}}
+@media(max-width:600px){.pad{padding-inline:20px!important}.sec{padding-block:64px!important}.panel{padding:20px!important}}
+</style>
+<style>html{background:#0F1110}</style>
+</head>
+<body>
+<div id="dc-root">
+<div style="background: #0F1110; color: #EEECE6; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.6; min-height: 100vh; overflow-x: clip">
+
+<header class="pad" style="max-width: 1240px; margin: 0 auto; padding: 20px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px">
+<a href="#top" style="display: flex; align-items: center; gap: 12px; padding: 6px 0">
+<img src="assets/img/profile-avatar.jpg" alt="" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none; border: 1px solid #3C423B">
+<span style="font-family: 'Instrument Serif', Georgia, serif; font-size: 26px; line-height: 1">Paolo F. Scaramuzzino</span>
+<span style="font-size: 14px; color: #9A9C96">Robotics for harsh environments</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 15px">
+<a href="#robots" style="padding: 12px 10px">Robots</a>
+<a href="#challenges" style="padding: 12px 10px">Challenges</a>
+<a href="#experience" style="padding: 12px 10px">Experience</a>
+<a href="#publications" style="padding: 12px 10px">Publications</a>
+<a href="#contact" style="padding: 12px 10px">Contact</a>
+</nav>
+</header>
+
+<section id="top" class="pad" style="max-width: 1240px; margin: 0 auto; padding: 48px 40px 88px">
+<p style="margin: 0 0 18px; display: flex; align-items: center; gap: 10px; font-size: 15px; color: #C9CBC4">
+<span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: #FF6A3D; flex: none"></span>
+Postdoctoral Research Fellow at CERN, Geneva
+</p>
+<h1 style="margin: 0; max-width: 1100px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(52px, 7.6vw, 116px); line-height: 0.95; letter-spacing: -0.02em; text-wrap: balance">Paolo Francesco Scaramuzzino</h1>
+<div style="margin-top: 32px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px 64px">
+<div style="max-width: 700px">
+<p style="margin: 0; font-size: clamp(19px, 2vw, 23px); line-height: 1.45; color: #D8D6CF; text-wrap: pretty">I build robots that work where people’s access is restricted. At CERN I coordinate the robotics activity of the EP R&amp;D detector-mechanics programme, where my team develops an indoor airship, quadrupeds, a swarm of mini-robots and a heavy-payload arm to inspect, map and work inside the LHC experimental caverns.</p>
+<p style="margin: 16px 0 0; color: #9A9C96">Aerospace engineer by training: PhD in helicopter flight dynamics and simulation (TU Delft and Politecnico di Milano), then rotorcraft systems engineering at Leonardo Helicopters.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a class="btn" href="#challenges" style="padding: 14px 24px; border-radius: 999px; background: #FF6A3D; color: #0F1110; font-weight: 600; font-size: 16px">Explore the challenges</a>
+<a class="ghost" href="#robots" style="padding: 13px 23px; border-radius: 999px; border: 1px solid #3C423B; color: #EEECE6; font-weight: 500; font-size: 16px">Meet the robots</a>
+</div>
+</div>
+<figure style="margin: 48px 0 0">
+<div style="position: relative; background: #121412; border: 1px solid #262A25; border-radius: 18px; overflow: hidden">
+<svg viewBox="0 0 1160 480" role="img" aria-label="Schematic cross-section of an underground experimental cavern with the detector in the middle: a helium airship flies on the left, a quadruped robot walks the floor, an industrial robot arm places a detector module against the detector, and three mini-robots explore a service tunnel under the floor, linked by a mesh network to a gateway robot" style="display: block; width: 100%; height: auto">
+<defs>
+<linearGradient id="cav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: #272C26"></stop><stop offset="1" style="stop-color: #161915"></stop></linearGradient>
+<linearGradient id="env" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: #E6E4DE"></stop><stop offset="1" style="stop-color: #858A82"></stop></linearGradient>
+</defs>
+<path d="M60 420 L60 170 Q580 -10 1100 170 L1100 420 Z" style="fill: url(#cav); stroke: #353B34; stroke-width: 2"></path>
+<rect x="815" y="0" width="100" height="120" style="fill: #272C26"></rect>
+<line x1="815" y1="0" x2="815" y2="98" style="stroke: #353B34; stroke-width: 2"></line>
+<line x1="915" y1="0" x2="915" y2="117" style="stroke: #353B34; stroke-width: 2"></line>
+<rect x="60" y="384" width="1040" height="36" style="fill: #1C201B"></rect>
+<line x1="60" y1="384" x2="1100" y2="384" style="stroke: #3C423B; stroke-width: 2"></line>
+<rect x="880" y="384" width="40" height="52" style="fill: #1C201B"></rect>
+<rect x="880" y="436" width="220" height="34" rx="6" style="fill: #1C201B; stroke: #353B34; stroke-width: 2"></rect>
+<line x1="882" y1="384" x2="918" y2="384" style="stroke: #1C201B; stroke-width: 3"></line>
+<path d="M300 398 L700 398" style="fill: none; stroke: #FF6A3D; stroke-width: 2; stroke-dasharray: 6 9; opacity: 0.55"></path>
+<circle cx="340" cy="398" r="3.5" style="fill: #FF6A3D"></circle>
+<circle cx="560" cy="398" r="3.5" style="fill: #FF6A3D"></circle>
+<rect x="480" y="366" width="36" height="18" style="fill: #353B34"></rect>
+<rect x="604" y="366" width="36" height="18" style="fill: #353B34"></rect>
+<polygon points="682.0,298.5 610.5,370.0 509.5,370.0 438.0,298.5 438.0,197.5 509.5,126.0 610.5,126.0 682.0,197.5" style="fill: #2D322C; stroke: #4A5149; stroke-width: 2"></polygon>
+<polygon points="659.8,289.3 601.3,347.8 518.7,347.8 460.2,289.3 460.2,206.7 518.7,148.2 601.3,148.2 659.8,206.7" style="fill: #232722; stroke: #3C423B; stroke-width: 1.5"></polygon>
+<polygon points="632.1,277.8 589.8,320.1 530.2,320.1 487.9,277.8 487.9,218.2 530.2,175.9 589.8,175.9 632.1,218.2" style="fill: #2D322C; stroke: #3C423B; stroke-width: 1.5"></polygon>
+<polygon points="606.2,267.1 579.1,294.2 540.9,294.2 513.8,267.1 513.8,228.9 540.9,201.8 579.1,201.8 606.2,228.9" style="fill: #1B1E1A; stroke: #3C423B; stroke-width: 1.5"></polygon>
+<g style="stroke: #3C423B; stroke-width: 2">
+<line x1="606.2" y1="248.0" x2="682.0" y2="248.0"></line>
+<line x1="592.7" y1="280.7" x2="646.2" y2="334.2"></line>
+<line x1="560.0" y1="294.2" x2="560.0" y2="370.0"></line>
+<line x1="527.3" y1="280.7" x2="473.8" y2="334.2"></line>
+<line x1="513.8" y1="248.0" x2="438.0" y2="248.0"></line>
+<line x1="527.3" y1="215.3" x2="473.8" y2="161.8"></line>
+<line x1="560.0" y1="201.8" x2="560.0" y2="126.0"></line>
+<line x1="592.7" y1="215.3" x2="646.2" y2="161.8"></line>
+</g>
+<circle cx="560" cy="248" r="15" style="fill: #0F1110; stroke: #FF6A3D; stroke-width: 3"></circle>
+
+<path d="M100 300 C 108 246, 140 206, 180 190" style="fill: none; stroke: #FF6A3D; stroke-width: 2; stroke-dasharray: 5 8; opacity: 0.6"></path>
+<circle cx="104" cy="268" r="3.5" style="fill: #FF6A3D"></circle>
+<circle cx="128" cy="222" r="3.5" style="fill: #FF6A3D"></circle>
+<polygon points="198,176 172,158 182,186" style="fill: #9A9C96"></polygon>
+<polygon points="198,196 172,214 182,186" style="fill: #7A8078"></polygon>
+<ellipse cx="270" cy="186" rx="88" ry="27" style="fill: url(#env)"></ellipse>
+<ellipse cx="258" cy="175" rx="58" ry="7" style="fill: #FFFFFF; opacity: 0.28"></ellipse>
+<line x1="230" y1="211" x2="230" y2="219" style="stroke: #5A6259; stroke-width: 2"></line>
+<line x1="310" y1="211" x2="310" y2="219" style="stroke: #5A6259; stroke-width: 2"></line>
+<circle cx="230" cy="221" r="5" style="fill: #5A6259"></circle>
+<circle cx="310" cy="221" r="5" style="fill: #5A6259"></circle>
+<rect x="252" y="211" width="36" height="13" rx="3" style="fill: #3A403A; stroke: #5A6259; stroke-width: 1.5"></rect>
+<circle cx="270" cy="228" r="4" style="fill: #FF6A3D"></circle>
+
+<polyline points="196,346 186,366 196,384" style="fill: none; stroke: #6A7068; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round"></polyline>
+<polyline points="256,346 246,366 256,384" style="fill: none; stroke: #6A7068; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round"></polyline>
+<rect x="168" y="322" width="112" height="28" rx="10" style="fill: #C9CBC4"></rect>
+<rect x="176" y="322" width="96" height="6" rx="3" style="fill: #E6E4DE"></rect>
+<rect x="196" y="308" width="40" height="14" rx="3" style="fill: #3A403A; stroke: #5A6259; stroke-width: 1.5"></rect>
+<circle cx="226" cy="315" r="3" style="fill: #FF6A3D"></circle>
+<rect x="270" y="326" width="26" height="20" rx="7" style="fill: #D8D6CF"></rect>
+<rect x="274" y="316" width="14" height="10" rx="3" style="fill: #5A6259"></rect>
+<circle cx="290" cy="334" r="3" style="fill: #FF6A3D"></circle>
+<polyline points="184,346 172,366 184,384" style="fill: none; stroke: #B9BDB5; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round"></polyline>
+<polyline points="268,346 256,366 268,384" style="fill: none; stroke: #B9BDB5; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round"></polyline>
+
+<rect x="720" y="346" width="60" height="38" style="fill: #3A403A"></rect>
+<rect x="720" y="346" width="60" height="5" style="fill: #4E554D"></rect>
+<rect x="730" y="326" width="40" height="22" rx="6" style="fill: #C9CBC4"></rect>
+<line x1="750" y1="332" x2="790" y2="250" style="stroke: #C9CBC4; stroke-width: 16; stroke-linecap: round"></line>
+<line x1="790" y1="250" x2="730" y2="236" style="stroke: #C9CBC4; stroke-width: 12; stroke-linecap: round"></line>
+<line x1="730" y1="236" x2="716" y2="240" style="stroke: #C9CBC4; stroke-width: 8; stroke-linecap: round"></line>
+<line x1="714" y1="230" x2="706" y2="230" style="stroke: #C9CBC4; stroke-width: 4; stroke-linecap: round"></line>
+<line x1="714" y1="250" x2="706" y2="250" style="stroke: #C9CBC4; stroke-width: 4; stroke-linecap: round"></line>
+<rect x="688" y="226" width="20" height="28" rx="2" style="fill: #FF6A3D"></rect>
+<circle cx="750" cy="332" r="10" style="fill: #0F1110; stroke: #FF6A3D; stroke-width: 3"></circle>
+<circle cx="790" cy="250" r="9" style="fill: #0F1110; stroke: #FF6A3D; stroke-width: 3"></circle>
+<circle cx="730" cy="236" r="7" style="fill: #0F1110; stroke: #FF6A3D; stroke-width: 3"></circle>
+
+<g style="fill: none; stroke: #FF6A3D; stroke-width: 1.5; stroke-dasharray: 4 5; opacity: 0.8">
+<line x1="856" y1="354" x2="936" y2="439"></line>
+<line x1="936" y1="439" x2="996" y2="439"></line>
+<line x1="996" y1="439" x2="1056" y2="439"></line>
+</g>
+<g transform="translate(850 -85)">
+<rect x="0" y="449" width="24" height="8" rx="3" style="fill: #C9CBC4"></rect>
+<rect x="20" y="446" width="9" height="7" rx="2" style="fill: #D8D6CF"></rect>
+<circle cx="27" cy="449.5" r="1.6" style="fill: #FF6A3D"></circle>
+<g style="stroke: #9A9C96; stroke-width: 2; stroke-linecap: round"><line x1="4" y1="457" x2="2" y2="469"></line><line x1="9" y1="457" x2="11" y2="469"></line><line x1="16" y1="457" x2="14" y2="469"></line><line x1="21" y1="457" x2="23" y2="469"></line><line x1="6" y1="449" x2="6" y2="440"></line></g>
+<circle cx="6" cy="439" r="2.5" style="fill: #FF6A3D"></circle>
+</g>
+<g transform="translate(930 0)">
+<rect x="0" y="449" width="24" height="8" rx="3" style="fill: #C9CBC4"></rect>
+<rect x="20" y="446" width="9" height="7" rx="2" style="fill: #D8D6CF"></rect>
+<circle cx="27" cy="449.5" r="1.6" style="fill: #FF6A3D"></circle>
+<g style="stroke: #9A9C96; stroke-width: 2; stroke-linecap: round"><line x1="4" y1="457" x2="2" y2="469"></line><line x1="9" y1="457" x2="11" y2="469"></line><line x1="16" y1="457" x2="14" y2="469"></line><line x1="21" y1="457" x2="23" y2="469"></line><line x1="6" y1="449" x2="6" y2="440"></line></g>
+<circle cx="6" cy="439" r="2.5" style="fill: #FF6A3D"></circle>
+</g>
+<g transform="translate(990 0)">
+<rect x="0" y="449" width="24" height="8" rx="3" style="fill: #C9CBC4"></rect>
+<rect x="20" y="446" width="9" height="7" rx="2" style="fill: #D8D6CF"></rect>
+<circle cx="27" cy="449.5" r="1.6" style="fill: #FF6A3D"></circle>
+<g style="stroke: #9A9C96; stroke-width: 2; stroke-linecap: round"><line x1="4" y1="457" x2="2" y2="469"></line><line x1="9" y1="457" x2="11" y2="469"></line><line x1="16" y1="457" x2="14" y2="469"></line><line x1="21" y1="457" x2="23" y2="469"></line><line x1="6" y1="449" x2="6" y2="440"></line></g>
+<circle cx="6" cy="439" r="2.5" style="fill: #FF6A3D"></circle>
+</g>
+<g transform="translate(1050 0)">
+<rect x="0" y="449" width="24" height="8" rx="3" style="fill: #C9CBC4"></rect>
+<rect x="20" y="446" width="9" height="7" rx="2" style="fill: #D8D6CF"></rect>
+<circle cx="27" cy="449.5" r="1.6" style="fill: #FF6A3D"></circle>
+<g style="stroke: #9A9C96; stroke-width: 2; stroke-linecap: round"><line x1="4" y1="457" x2="2" y2="469"></line><line x1="9" y1="457" x2="11" y2="469"></line><line x1="16" y1="457" x2="14" y2="469"></line><line x1="21" y1="457" x2="23" y2="469"></line><line x1="6" y1="449" x2="6" y2="440"></line></g>
+<circle cx="6" cy="439" r="2.5" style="fill: #FF6A3D"></circle>
+</g>
+
+</svg>
+<a class="rlab" href="#robot-airship" style="left: 23.3%; top: 28.3%; position: absolute; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px; border: 1px solid #3C423B; background: rgba(15, 17, 16, 0.86); color: #EEECE6; font: 500 14px/1.2 Inter, system-ui, sans-serif; white-space: nowrap"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: #FF6A3D"></span>Airship</a>
+<a class="rlab" href="#robot-quadrupeds" style="left: 20%; top: 60.4%; position: absolute; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px; border: 1px solid #3C423B; background: rgba(15, 17, 16, 0.86); color: #EEECE6; font: 500 14px/1.2 Inter, system-ui, sans-serif; white-space: nowrap"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: #FF6A3D"></span>Quadruped</a>
+<a class="rlab" href="#robot-arm" style="left: 69%; top: 42.7%; position: absolute; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px; border: 1px solid #3C423B; background: rgba(15, 17, 16, 0.86); color: #EEECE6; font: 500 14px/1.2 Inter, system-ui, sans-serif; white-space: nowrap"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: #FF6A3D"></span>Robot arm</a>
+<a class="rlab" href="#robot-swarm" style="left: 68.1%; top: 94.2%; position: absolute; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px; border: 1px solid #3C423B; background: rgba(15, 17, 16, 0.86); color: #EEECE6; font: 500 14px/1.2 Inter, system-ui, sans-serif; white-space: nowrap"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: #FF6A3D"></span>Mini-robot swarm</a>
+</div>
+</figure>
+<div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px 32px; border-top: 1px solid #262A25; padding-top: 28px">
+<div><div style="font-family: 'Instrument Serif', Georgia, serif; font-size: 48px; line-height: 1">10</div><div style="margin-top: 6px; font-size: 15px; color: #C9CBC4">test campaigns in the ALICE cavern, all inside their LHC technical stops</div></div>
+<div><div style="font-family: 'Instrument Serif', Georgia, serif; font-size: 48px; line-height: 1">12+ h</div><div style="margin-top: 6px; font-size: 15px; color: #C9CBC4">of flight for the robotic airship</div></div>
+<div><div style="font-family: 'Instrument Serif', Georgia, serif; font-size: 48px; line-height: 1">~5 cm</div><div style="margin-top: 6px; font-size: 15px; color: #C9CBC4">localisation accuracy with fiducial markers, checked against motion capture</div></div>
+<div><div style="font-family: 'Instrument Serif', Georgia, serif; font-size: 48px; line-height: 1">6</div><div style="margin-top: 6px; font-size: 15px; color: #C9CBC4">robots linked by a mobile mesh network in confined spaces</div></div>
+</div>
+</section>
+
+<section id="robots" class="pad sec" style="max-width: 1240px; margin: 0 auto; padding: 96px 40px; border-top: 1px solid #262A25">
+<h2 style="margin: 0 0 12px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 52px; line-height: 1.05">Four robots, one cavern</h2>
+<p style="margin: 0 0 40px; max-width: 700px; color: #C9CBC4">Each platform covers a different job: three inspect, monitor and collect data; one installs and handles detectors.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 24px">
+
+<article id="robot-airship" style="display: flex; flex-direction: column; background: #161916; border: 1px solid #262A25; border-radius: 18px; overflow: hidden">
+<img src="assets/img/airship-alice-cavern.jpg" alt="The silver airship flying in front of the red magnet doors of the ALICE detector" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 55%">
+<div style="padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 12px; flex: 1">
+<span style="font-size: 14px; color: #9A9C96">Inspection and mapping · flying</span>
+<h3 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.05"><a class="rname" href="cern.html#videos-airship" data-vid="videos-airship" title="Watch the airship videos on the CERN page" data-dc-h-click="h0">Robotic airship<svg aria-hidden="true" viewBox="0 0 16 16" style="width: 0.42em; height: 0.42em; margin-left: 0.28em; vertical-align: 0.12em; fill: currentColor"><path d="M4 2.5v11l9-5.5z"></path></svg></a></h3>
+<p style="margin: 0; color: #C9CBC4">An indoor helium airship that flies around the detector with a camera, a magnetic-field sensor and a radiation sensor. The team started from a contractor’s basic prototype, then redesigned the gondola and onboard hardware and wrote the control software.</p>
+<p style="margin: 0; font-size: 15px; color: #D8D6CF"><span style="color: #9A9C96">My part:</span> flight mechanics model and real-time simulation, system identification and parameter estimation, design and implementation of control laws on embedded computers and controllers, localisation, electronics integration and communication, payload integration, aerodynamic CFD, contract management.</p>
+</div>
+</article>
+
+<article id="robot-quadrupeds" style="display: flex; flex-direction: column; background: #161916; border: 1px solid #262A25; border-radius: 18px; overflow: hidden">
+<img src="assets/img/go2-cavern-floor.jpg" alt="A Unitree Go2 quadruped with its sensor payload walking on the cavern floor beside fiducial markers" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 62%">
+<div style="padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 12px; flex: 1">
+<span style="font-size: 14px; color: #9A9C96">Inspection and mapping · walking</span>
+<h3 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.05"><a class="rname" href="cern.html#videos-quadruped" data-vid="videos-quadruped" title="Watch the quadruped videos on the CERN page" data-dc-h-click="h1">Inspection quadrupeds<svg aria-hidden="true" viewBox="0 0 16 16" style="width: 0.42em; height: 0.42em; margin-left: 0.28em; vertical-align: 0.12em; fill: currentColor"><path d="M4 2.5v11l9-5.5z"></path></svg></a></h3>
+<p style="margin: 0; color: #C9CBC4">Commercial quadrupeds adapted for the cavern, carrying lidar, a camera, a radiation sensor and a 3D Hall sensor. Sensor streams and logging are tested in the cavern; mapping with SLAM comes next.</p>
+<p style="margin: 0; font-size: 15px; color: #D8D6CF"><span style="color: #9A9C96">My part:</span> payload integration and mounts, data acquisition, ROS 2.</p>
+</div>
+</article>
+
+<article id="robot-swarm" style="display: flex; flex-direction: column; background: #161916; border: 1px solid #262A25; border-radius: 18px; overflow: hidden">
+<img src="assets/img/quadruped-on-detector.jpg" alt="A small quadruped robot with an arm walking on the perforated metal surface inside the detector" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 55%">
+<div style="padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 12px; flex: 1">
+<span style="font-size: 14px; color: #9A9C96">Inspection · confined spaces</span>
+<h3 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.05"><a class="rname" href="cern.html#videos-mini-robots" data-vid="videos-mini-robots" title="Watch the mini-robot videos on the CERN page" data-dc-h-click="h2">Mini-robot swarm<svg aria-hidden="true" viewBox="0 0 16 16" style="width: 0.42em; height: 0.42em; margin-left: 0.28em; vertical-align: 0.12em; fill: currentColor"><path d="M4 2.5v11l9-5.5z"></path></svg></a></h3>
+<p style="margin: 0; color: #C9CBC4">Small quadrupeds that carry their own mobile mesh network, so they stay connected deep inside the detector where there is no CERN network coverage.</p>
+<p style="margin: 0; font-size: 15px; color: #D8D6CF"><span style="color: #9A9C96">My part:</span> I lead it: network architecture, software and control interface.</p>
+</div>
+</article>
+
+<article id="robot-arm" style="display: flex; flex-direction: column; background: #161916; border: 1px solid #262A25; border-radius: 18px; overflow: hidden">
+<img src="assets/img/arm-ams-layer0.jpg" alt="An industrial robot arm holding the octagonal AMS Layer-0 silicon detector" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 40%">
+<div style="padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 12px; flex: 1">
+<span style="font-size: 14px; color: #9A9C96">Installation and handling</span>
+<h3 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.05"><a class="rname" href="cern.html#videos-robot-arm" data-vid="videos-robot-arm" title="Watch the robot arm videos on the CERN page" data-dc-h-click="h3">Heavy-payload robot arm<svg aria-hidden="true" viewBox="0 0 16 16" style="width: 0.42em; height: 0.42em; margin-left: 0.28em; vertical-align: 0.12em; fill: currentColor"><path d="M4 2.5v11l9-5.5z"></path></svg></a></h3>
+<p style="margin: 0; color: #C9CBC4">An industrial arm for automated handling of large, fragile detectors, first used to move the AMS Layer-0 tracker through its test beam with 1.4 mm average precision.</p>
+<p style="margin: 0; font-size: 15px; color: #D8D6CF"><span style="color: #9A9C96">My part:</span> procurement; involved in the support design and its FEA; simulations in CoppeliaSim and ABB RobotStudio for trajectory optimisation.</p>
+</div>
+</article>
+</div>
+</section>
+
+<section id="challenges" class="pad sec" style="max-width: 1240px; margin: 0 auto; padding: 96px 40px; border-top: 1px solid #262A25">
+<h2 style="margin: 0 0 12px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 52px; line-height: 1.05">The hard parts, and how we solved them</h2>
+<p style="margin: 0 0 28px; max-width: 700px; color: #C9CBC4">A detector cavern combines the constraints of nuclear, offshore, mining and space robotics in one place. Pick a challenge to see what we built.</p>
+<div role="group" aria-label="Filter challenges by mission" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px">
+
+<button type="button" class="nav-btn" aria-pressed="true" style="min-height: 44px; padding: 10px 18px; border-radius: 999px; border: 1px solid #EEECE6; background: #EEECE6; color: #0F1110; font: 500 15px/1.2 Inter, system-ui, sans-serif; cursor: pointer" data-dc-h-click="h4">All challenges</button>
+
+<button type="button" class="nav-btn" aria-pressed="false" style="min-height: 44px; padding: 10px 18px; border-radius: 999px; border: 1px solid #3C423B; background: transparent; color: #C9CBC4; font: 500 15px/1.2 Inter, system-ui, sans-serif; cursor: pointer" data-dc-h-click="h5">Inspection and monitoring</button>
+
+<button type="button" class="nav-btn" aria-pressed="false" style="min-height: 44px; padding: 10px 18px; border-radius: 999px; border: 1px solid #3C423B; background: transparent; color: #C9CBC4; font: 500 15px/1.2 Inter, system-ui, sans-serif; cursor: pointer" data-dc-h-click="h6">Installation and handling</button>
+
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div class="clist" style="flex: 1 1 330px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+
+<button type="button" class="ch" aria-pressed="true" style="display: block; width: 100%; text-align: left; padding: 16px 18px; border-radius: 12px; border: 1px solid #FF6A3D; background: #1C201B; color: #EEECE6; font: inherit; cursor: pointer" data-dc-h-click="h7">
+<span class="ct" style="display: block; font-family: 'Instrument Serif', Georgia, serif; font-size: 24px; line-height: 1.15; color: #EEECE6">No GPS underground</span>
+<span style="display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; color: #9A9C96">The robots must work out where they are on their own.</span>
+</button>
+
+<button type="button" class="ch" aria-pressed="false" style="display: block; width: 100%; text-align: left; padding: 16px 18px; border-radius: 12px; border: 1px solid #262A25; background: transparent; color: #EEECE6; font: inherit; cursor: pointer" data-dc-h-click="h8">
+<span class="ct" style="display: block; font-family: 'Instrument Serif', Georgia, serif; font-size: 24px; line-height: 1.15; color: #C9CBC4">Magnetic fields that upset the motors</span>
+<span style="display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; color: #9A9C96">Stray fields push and twist the magnets inside actuators.</span>
+</button>
+
+<button type="button" class="ch" aria-pressed="false" style="display: block; width: 100%; text-align: left; padding: 16px 18px; border-radius: 12px; border: 1px solid #262A25; background: transparent; color: #EEECE6; font: inherit; cursor: pointer" data-dc-h-click="h9">
+<span class="ct" style="display: block; font-family: 'Instrument Serif', Georgia, serif; font-size: 24px; line-height: 1.15; color: #C9CBC4">Confined spaces with no network</span>
+<span style="display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; color: #9A9C96">Small robots have to stay connected deep inside the detector.</span>
+</button>
+
+<button type="button" class="ch" aria-pressed="false" style="display: block; width: 100%; text-align: left; padding: 16px 18px; border-radius: 12px; border: 1px solid #262A25; background: transparent; color: #EEECE6; font: inherit; cursor: pointer" data-dc-h-click="h10">
+<span class="ct" style="display: block; font-family: 'Instrument Serif', Georgia, serif; font-size: 24px; line-height: 1.15; color: #C9CBC4">Radiation limits human access</span>
+<span style="display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; color: #9A9C96">Every minute people spend in the cavern counts.</span>
+</button>
+
+<button type="button" class="ch" aria-pressed="false" style="display: block; width: 100%; text-align: left; padding: 16px 18px; border-radius: 12px; border: 1px solid #262A25; background: transparent; color: #EEECE6; font: inherit; cursor: pointer" data-dc-h-click="h11">
+<span class="ct" style="display: block; font-family: 'Instrument Serif', Georgia, serif; font-size: 24px; line-height: 1.15; color: #C9CBC4">Fragile, irreplaceable detectors</span>
+<span style="display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; color: #9A9C96">Moving a large silicon detector without a single bump.</span>
+</button>
+
+<button type="button" class="ch" aria-pressed="false" style="display: block; width: 100%; text-align: left; padding: 16px 18px; border-radius: 12px; border: 1px solid #262A25; background: transparent; color: #EEECE6; font: inherit; cursor: pointer" data-dc-h-click="h12">
+<span class="ct" style="display: block; font-family: 'Instrument Serif', Georgia, serif; font-size: 24px; line-height: 1.15; color: #C9CBC4">Knowing the field you fly in</span>
+<span style="display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; color: #9A9C96">Mapping the detector's stray magnetic field in 3D.</span>
+</button>
+
+<button type="button" class="ch" aria-pressed="false" style="display: block; width: 100%; text-align: left; padding: 16px 18px; border-radius: 12px; border: 1px solid #262A25; background: transparent; color: #EEECE6; font: inherit; cursor: pointer" data-dc-h-click="h13">
+<span class="ct" style="display: block; font-family: 'Instrument Serif', Georgia, serif; font-size: 24px; line-height: 1.15; color: #C9CBC4">Short access windows</span>
+<span style="display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; color: #9A9C96">Every test has to fit inside an LHC technical stop.</span>
+</button>
+
+</div>
+<article class="panel" aria-live="polite" style="flex: 999 1 540px; min-width: 0; position: sticky; top: 24px; padding: 28px; background: #161916; border: 1px solid #262A25; border-radius: 18px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: 14px">
+<span style="display: flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; background: #22261F; color: #EEECE6"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #FF6A3D"></span>My work, with the team</span>
+<span style="padding: 4px 12px; border-radius: 999px; border: 1px solid #3C423B; color: #C9CBC4">Inspection and monitoring</span>
+<span style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9A9C96; white-space: nowrap">1 of 7</span>
+</div>
+<h3 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.05">No GPS underground</h3>
+<div style="border-radius: 12px; overflow: hidden; background: #0B0C0B">
+<img src="assets/img/mocap-test-area.jpg" alt="Motion-capture test area with rows of fiducial markers on the floor and the airship" style="display: block; width: 100%; aspect-ratio: 16 / 8; object-fit: cover">
+
+
+
+
+
+
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px 32px">
+<div style="flex: 1 1 240px; min-width: 0">
+<div style="font-size: 14px; color: #9A9C96; margin-bottom: 6px">Why it’s hard</div>
+<p style="margin: 0; color: #D8D6CF">The caverns are deep underground and full of steel, so there is no satellite positioning and radio positioning is unreliable. A robot flying near a detector needs its position to within a few centimetres.</p>
+</div>
+<div style="flex: 1 1 240px; min-width: 0">
+<div style="font-size: 14px; color: #9A9C96; margin-bottom: 6px">Approach</div>
+<p style="margin: 0; color: #D8D6CF">Fiducial markers laid out in the cavern are read by an onboard camera, which gives the robot its full position and orientation. Before flying, I tested the algorithms against ground truth from virtual cameras in a digital twin of the ALICE cavern.</p>
+
+</div>
+</div>
+<div>
+<div style="font-size: 14px; color: #9A9C96; margin-bottom: 10px">What we built</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+
+<li style="display: flex; gap: 12px; align-items: baseline"><span aria-hidden="true" style="flex: none; width: 10px; height: 2px; background: #FF6A3D; transform: translateY(-4px)"></span><span>Marker-based pose estimation running on the robot's onboard computer</span></li>
+
+<li style="display: flex; gap: 12px; align-items: baseline"><span aria-hidden="true" style="flex: none; width: 10px; height: 2px; background: #FF6A3D; transform: translateY(-4px)"></span><span>Digital twin of the ALICE cavern in Unreal Engine, built from CERN's engineering models</span></li>
+
+<li style="display: flex; gap: 12px; align-items: baseline"><span aria-hidden="true" style="flex: none; width: 10px; height: 2px; background: #FF6A3D; transform: translateY(-4px)"></span><span>Motion-capture test area with precise time synchronisation, bought through a call for tenders I ran</span></li>
+
+<li style="display: flex; gap: 12px; align-items: baseline"><span aria-hidden="true" style="flex: none; width: 10px; height: 2px; background: #FF6A3D; transform: translateY(-4px)"></span><span>Robot cameras calibrated in-house</span></li>
+
+</ul>
+</div>
+<p style="margin: 0; padding: 16px 18px; border-radius: 12px; background: #1C201B; color: #EEECE6"><span style="color: #9A9C96">Result: </span>About 5 cm localisation accuracy with fiducial markers, checked against motion capture.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid #262A25; padding-top: 18px">
+<button type="button" class="nav-btn" style="min-height: 44px; padding: 10px 18px; border-radius: 999px; border: 1px solid #3C423B; background: transparent; color: #EEECE6; font: 500 15px/1.2 Inter, system-ui, sans-serif; cursor: pointer" data-dc-h-click="h14">← Previous</button>
+<button type="button" class="nav-btn" style="min-height: 44px; padding: 10px 18px; border-radius: 999px; border: 1px solid #3C423B; background: transparent; color: #EEECE6; font: 500 15px/1.2 Inter, system-ui, sans-serif; cursor: pointer" data-dc-h-click="h15">Next challenge →</button>
+</div>
+</article>
+</div>
+
+</section>
+
+<section id="experience" class="pad sec" style="max-width: 1240px; margin: 0 auto; padding: 96px 40px; border-top: 1px solid #262A25">
+<h2 style="margin: 0 0 32px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 52px; line-height: 1.05">Experience</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 28px 0; border-top: 1px solid #262A25">
+<span style="flex: 0 0 150px; font: 14px/1.9 'JetBrains Mono', monospace; color: #9A9C96; white-space: nowrap">2023 – now</span>
+<div style="flex: 1 1 480px; min-width: 0">
+<h3 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.1">Postdoctoral Research Fellow · CERN</h3>
+<p style="margin: 6px 0 0; color: #C9CBC4">Coordinator of Activity 2 (Robotics) of Work Package 4, Detector Mechanics, in the Experimental Physics R&amp;D programme. Team of three plus students; robots for inspection, mapping and detector handling in the LHC caverns.</p>
+</div>
+<a class="ghost" href="cern.html" style="align-self: center; padding: 11px 20px; border-radius: 999px; border: 1px solid #3C423B; font-size: 15px; white-space: nowrap">Read more →</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 28px 0; border-top: 1px solid #262A25">
+<span style="flex: 0 0 150px; font: 14px/1.9 'JetBrains Mono', monospace; color: #9A9C96; white-space: nowrap">2021 – 2023</span>
+<div style="flex: 1 1 480px; min-width: 0">
+<h3 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.1">System Engineer · Leonardo Helicopters</h3>
+<p style="margin: 6px 0 0; color: #C9CBC4">Aircraft Systems Integration department: rotor dynamics, stability analysis and validation of simulation models against flight-test data.</p>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 28px 0; border-top: 1px solid #262A25">
+<span style="flex: 0 0 150px; font: 14px/1.9 'JetBrains Mono', monospace; color: #9A9C96; white-space: nowrap">2017 – 2022</span>
+<div style="flex: 1 1 480px; min-width: 0">
+<h3 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.1">PhD in Aerospace Engineering · TU Delft and Politecnico di Milano</h3>
+<p style="margin: 6px 0 0; color: #C9CBC4">Marie Skłodowska-Curie researcher. Flight-simulator training for helicopter autorotation, with experiments on the SIMONA simulator and a research stay at the Max Planck Institute for Biological Cybernetics.</p>
+</div>
+<a class="ghost" href="phd.html" style="align-self: center; padding: 11px 20px; border-radius: 999px; border: 1px solid #3C423B; font-size: 15px; white-space: nowrap">Read more →</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 28px 0; border-top: 1px solid #262A25">
+<span style="flex: 0 0 150px; font: 14px/1.9 'JetBrains Mono', monospace; color: #9A9C96; white-space: nowrap">2016 – 2017</span>
+<div style="flex: 1 1 480px; min-width: 0">
+<h3 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.1">Structural Engineer · iChrome</h3>
+<p style="margin: 6px 0 0; color: #C9CBC4">FEM and CFD consulting for aerospace, nuclear and industrial clients, including the structural assessment of the ITER diamagnetic coil.</p>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 28px 0; border-top: 1px solid #262A25; border-bottom: 1px solid #262A25">
+<span style="flex: 0 0 150px; font: 14px/1.9 'JetBrains Mono', monospace; color: #9A9C96; white-space: nowrap">2010 – 2016</span>
+<div style="flex: 1 1 480px; min-width: 0">
+<h3 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.1">Education</h3>
+<p style="margin: 6px 0 0; color: #C9CBC4">MSc in Aeronautical and Aerospace Engineering, double degree from Politecnico di Milano and Politecnico di Torino through the Alta Scuola Politecnica (2016). BSc in Aerospace Engineering, Politecnico di Milano (2013).</p>
+</div>
+</div>
+</section>
+
+<section id="publications" class="pad sec" style="max-width: 1240px; margin: 0 auto; padding: 96px 40px; border-top: 1px solid #262A25">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; margin-bottom: 28px">
+<h2 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 52px; line-height: 1.05">Publications and talks</h2>
+<a href="https://orcid.org/0000-0002-2328-2640" style="padding: 10px 0; font-size: 15px; font-weight: 500">Full record on ORCID →</a>
+</div>
+<div style="font-size: 14px; color: #9A9C96; margin: 8px 0 4px">Robotics at CERN</div>
+<a class="pub" href="https://doi.org/10.3389/frobt.2026.1926428" style="display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 20px 0; border-top: 1px solid #262A25"><span style="flex: 0 0 60px; font: 14px/1.9 'JetBrains Mono', monospace; color: #9A9C96">2026</span><span style="flex: 1 1 520px; min-width: 0"><span class="pt" style="display: block; font-family: 'Instrument Serif', Georgia, serif; font-size: 24px; line-height: 1.2">Robotic airship for measurement and validation of a CERN detector stray magnetic field</span><span style="display: block; margin-top: 4px; font-size: 14px; color: #9A9C96">Mazzei, <span style="color: #EEECE6">Scaramuzzino</span>, Bernardi, Curti, Gargiulo · Frontiers in Robotics and AI</span></span></a>
+<a class="pub" href="https://doi.org/10.1016/j.mechatronics.2026.103576" style="display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 20px 0; border-top: 1px solid #262A25"><span style="flex: 0 0 60px; font: 14px/1.9 'JetBrains Mono', monospace; color: #9A9C96">2026</span><span style="flex: 1 1 520px; min-width: 0"><span class="pt" style="display: block; font-family: 'Instrument Serif', Georgia, serif; font-size: 24px; line-height: 1.2">Modeling mechanical disturbances induced by high intensity magnetic fields on electric motors</span><span style="display: block; margin-top: 4px; font-size: 14px; color: #9A9C96">Bernardi, Mazzei, <span style="color: #EEECE6">Scaramuzzino</span>, Gargiulo, Curti · Mechatronics</span></span></a>
+<a class="pub" href="https://doi.org/10.3390/robotics14120172" style="display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 20px 0; border-top: 1px solid #262A25"><span style="flex: 0 0 60px; font: 14px/1.9 'JetBrains Mono', monospace; color: #9A9C96">2025</span><span style="flex: 1 1 520px; min-width: 0"><span class="pt" style="display: block; font-family: 'Instrument Serif', Georgia, serif; font-size: 24px; line-height: 1.2">Experimental characterization of miniature DC motors for robotics in high magnetic field environments</span><span style="display: block; margin-top: 4px; font-size: 14px; color: #9A9C96">Mazzei, Bernardi, <span style="color: #EEECE6">Scaramuzzino</span>, Gargiulo, Curti · Robotics</span></span></a>
+<div style="font-size: 14px; color: #9A9C96; margin: 28px 0 4px">Helicopter flight dynamics and simulation</div>
+<a class="pub" href="https://doi.org/10.4050/JAHS.69.022007" style="display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 20px 0; border-top: 1px solid #262A25"><span style="flex: 0 0 60px; font: 14px/1.9 'JetBrains Mono', monospace; color: #9A9C96">2024</span><span style="flex: 1 1 520px; min-width: 0"><span class="pt" style="display: block; font-family: 'Instrument Serif', Georgia, serif; font-size: 24px; line-height: 1.2">Autorotation transfer of training: effects of helicopter dynamics</span><span style="display: block; margin-top: 4px; font-size: 14px; color: #9A9C96"><span style="color: #EEECE6">Scaramuzzino</span>, Pool, Pavel, Stroosma, Quaranta, Mulder · Journal of the American Helicopter Society</span></span></a>
+<a class="pub" href="https://doi.org/10.2514/1.C036217" style="display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 20px 0; border-top: 1px solid #262A25"><span style="flex: 0 0 60px; font: 14px/1.9 'JetBrains Mono', monospace; color: #9A9C96">2022</span><span style="flex: 1 1 520px; min-width: 0"><span class="pt" style="display: block; font-family: 'Instrument Serif', Georgia, serif; font-size: 24px; line-height: 1.2">Effects of helicopter dynamics on autorotation transfer of training</span><span style="display: block; margin-top: 4px; font-size: 14px; color: #9A9C96"><span style="color: #EEECE6">Scaramuzzino</span>, Pavel, Pool, Stroosma, Mulder, Quaranta · Journal of Aircraft</span></span></a>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 20px 0; border-top: 1px solid #262A25"><span style="flex: 0 0 60px; font: 14px/1.9 'JetBrains Mono', monospace; color: #9A9C96">2018–21</span><span style="flex: 1 1 520px; min-width: 0; color: #C9CBC4">Four papers at the European Rotorcraft Forum on simulator-based training, autorotative flare index, a computer-based hover trainer and extended-range offshore operations. <a href="phd.html" style="color: #EEECE6; border-bottom: 1px solid #3C423B">See the PhD page</a></span></div>
+
+<div style="font-size: 14px; color: #9A9C96; margin: 28px 0 4px">Talks and posters</div>
+<a class="pub" href="https://indico.cern.ch/event/1599906/" style="display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 20px 0; border-top: 1px solid #262A25"><span style="flex: 0 0 60px; font: 14px/1.9 'JetBrains Mono', monospace; color: #9A9C96">2026</span><span style="flex: 1 1 520px; min-width: 0"><span class="pt" style="display: block; font-family: 'Instrument Serif', Georgia, serif; font-size: 24px; line-height: 1.2">A mobile mesh network for confined space exploration with robotic swarms</span><span style="display: block; margin-top: 4px; font-size: 14px; color: #9A9C96">Talk · DRD8 collaboration meeting, Elba</span></span></a>
+<a class="pub" href="https://indico.cern.ch/event/1653495/" style="display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 20px 0; border-top: 1px solid #262A25"><span style="flex: 0 0 60px; font: 14px/1.9 'JetBrains Mono', monospace; color: #9A9C96">2026</span><span style="flex: 1 1 520px; min-width: 0"><span class="pt" style="display: block; font-family: 'Instrument Serif', Georgia, serif; font-size: 24px; line-height: 1.2">Robotics for detector interfaces and service architecture</span><span style="display: block; margin-top: 4px; font-size: 14px; color: #9A9C96">Talk with F. Mazzei and L. Bernardi · EP R&amp;D Day, CERN</span></span></a>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 20px 0; border-top: 1px solid #262A25"><span style="flex: 0 0 60px; font: 14px/1.9 'JetBrains Mono', monospace; color: #9A9C96">2025</span><span style="flex: 1 1 520px; min-width: 0"><span style="display: block; font-family: 'Instrument Serif', Georgia, serif; font-size: 24px; line-height: 1.2">Aerial robotic system for CERN experimental caverns</span><span style="display: block; margin-top: 4px; font-size: 14px; color: #9A9C96">Seminar with F. Mazzei · EP R&amp;D Seminar, CERN</span></span></div>
+<a class="pub" href="https://indico.cern.ch/event/1395929/contributions/5944797/attachments/2859599/5002645/EP-R&amp;D_Day_24_Poster.pdf" style="display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 20px 0; border-top: 1px solid #262A25; border-bottom: 1px solid #262A25"><span style="flex: 0 0 60px; font: 14px/1.9 'JetBrains Mono', monospace; color: #9A9C96">2024</span><span style="flex: 1 1 520px; min-width: 0"><span class="pt" style="display: block; font-family: 'Instrument Serif', Georgia, serif; font-size: 24px; line-height: 1.2">Future robotic residents in experimental caverns</span><span style="display: block; margin-top: 4px; font-size: 14px; color: #9A9C96">Poster with L. Bernardi, F. Mazzei, C. Gargiulo, L. Teofili · EP R&amp;D Day, CERN</span></span></a>
+</section>
+
+<section id="about" class="pad sec" style="max-width: 1240px; margin: 0 auto; padding: 96px 40px; border-top: 1px solid #262A25; display: flex; flex-wrap: wrap; gap: 40px 80px">
+<div style="flex: 999 1 520px; min-width: 0">
+<h2 style="margin: 0 0 24px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 52px; line-height: 1.05">About</h2>
+<p style="margin: 0 0 18px; max-width: 660px; font-size: 19px; color: #D8D6CF">I came to robotics from aircraft. Ten years of flight dynamics, simulation and structural analysis taught me to model a vehicle, test it against reality and quantify how far to trust the model.</p>
+<p style="margin: 0; max-width: 660px; color: #C9CBC4">At CERN I apply that to robots that must work where people are limited: radiation, strong magnetic fields, tight spaces and no GPS. The goal is fewer people in harm’s way and inspection that can happen at any hour, including when nobody can enter the cavern.</p>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<img src="assets/img/profile-photo.jpg" alt="Paolo Francesco Scaramuzzino in a helmet in front of the ALICE detector" style="display: block; width: 100%; max-width: 380px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 72% 50%; border-radius: 16px; background: #161916">
+<div>
+<div style="font-size: 14px; color: #9A9C96; margin-bottom: 12px">Toolkit</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="padding: 4px 10px; border-radius: 6px; background: #22261F; font: 13px/1.5 'JetBrains Mono', monospace; color: #C9CBC4">Python</span>
+<span style="padding: 4px 10px; border-radius: 6px; background: #22261F; font: 13px/1.5 'JetBrains Mono', monospace; color: #C9CBC4">C++</span>
+<span style="padding: 4px 10px; border-radius: 6px; background: #22261F; font: 13px/1.5 'JetBrains Mono', monospace; color: #C9CBC4">MATLAB / Simulink</span>
+<span style="padding: 4px 10px; border-radius: 6px; background: #22261F; font: 13px/1.5 'JetBrains Mono', monospace; color: #C9CBC4">ROS 2</span>
+<span style="padding: 4px 10px; border-radius: 6px; background: #22261F; font: 13px/1.5 'JetBrains Mono', monospace; color: #C9CBC4">Unreal Engine</span>
+<span style="padding: 4px 10px; border-radius: 6px; background: #22261F; font: 13px/1.5 'JetBrains Mono', monospace; color: #C9CBC4">CATIA V5</span>
+<span style="padding: 4px 10px; border-radius: 6px; background: #22261F; font: 13px/1.5 'JetBrains Mono', monospace; color: #C9CBC4">ANSYS</span>
+<span style="padding: 4px 10px; border-radius: 6px; background: #22261F; font: 13px/1.5 'JetBrains Mono', monospace; color: #C9CBC4">CST Studio Suite</span>
+<span style="padding: 4px 10px; border-radius: 6px; background: #22261F; font: 13px/1.5 'JetBrains Mono', monospace; color: #C9CBC4">Nastran / Abaqus</span>
+<span style="padding: 4px 10px; border-radius: 6px; background: #22261F; font: 13px/1.5 'JetBrains Mono', monospace; color: #C9CBC4">Linux networking</span>
+</div>
+</div>
+<dl style="margin: 0; display: grid; grid-template-columns: minmax(0, 110px) minmax(0, 1fr); gap: 12px 20px; font-size: 16px">
+<dt style="color: #9A9C96">Languages</dt><dd style="margin: 0">Italian (native), English (C2), French (B2)</dd>
+<dt style="color: #9A9C96">Based in</dt><dd style="margin: 0">Geneva area</dd>
+</dl>
+</div>
+</section>
+
+<section id="contact" style="background: #161916; border-top: 1px solid #262A25">
+<div class="pad sec" style="max-width: 1240px; margin: 0 auto; padding: 104px 40px 88px">
+<h2 style="margin: 0; max-width: 920px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(44px, 6vw, 80px); line-height: 1.02; text-wrap: balance">Working on robots for extreme places? <em style="color: #9A9C96">Let’s talk.</em></h2>
+<div style="margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<a class="btn" href="#contact" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 13px 24px; border-radius: 999px; background: #FF6A3D; color: #0F1110; font: 600 16px/1.2 Inter, system-ui, sans-serif" data-dc-h-click="h16"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #0F1110; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>Email me</a>
+<button type="button" class="nav-btn" style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 12px 22px; border-radius: 999px; border: 1px solid #3C423B; background: transparent; color: #EEECE6; font: 500 16px/1.2 Inter, system-ui, sans-serif; cursor: pointer" data-dc-h-click="h17"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>Copy address</button>
+</div>
+
+
+
+<p style="margin: 16px 0 0; font-size: 14px; color: #9A9C96">The address is put together only when you click, so spam bots can’t collect it.</p>
+
+<div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 16px">
+<a href="https://orcid.org/0000-0002-2328-2640" style="padding: 10px 0; color: #C9CBC4">ORCID</a>
+<a href="https://www.linkedin.com/in/paolo-francesco-scaramuzzino-952258105/" style="padding: 10px 0; color: #C9CBC4">LinkedIn</a>
+<a href="https://www.researchgate.net/profile/Paolo-Francesco-Scaramuzzino-2" style="padding: 10px 0; color: #C9CBC4">ResearchGate</a>
+<a href="https://github.com/pfr91" style="padding: 10px 0; color: #C9CBC4">GitHub</a>
+</div>
+</div>
+<footer class="pad" style="max-width: 1240px; margin: 0 auto; padding: 24px 40px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 14px; color: #9A9C96; border-top: 1px solid #262A25">
+<span>© 2026 Paolo Francesco Scaramuzzino</span>
+<a href="#top" style="padding: 4px 0; color: #9A9C96">Back to top ↑</a>
+</footer>
+</section>
+
+</div>
+</div>
+<template id="dc-tpl">
+<div style="background: #0F1110; color: #EEECE6; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.6; min-height: 100vh; overflow-x: clip">
+
+<header class="pad" style="max-width: 1240px; margin: 0 auto; padding: 20px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px">
+<a href="#top" style="display: flex; align-items: center; gap: 12px; padding: 6px 0">
+<img src="assets/img/profile-avatar.jpg" alt="" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none; border: 1px solid #3C423B">
+<span style="font-family: 'Instrument Serif', Georgia, serif; font-size: 26px; line-height: 1">Paolo F. Scaramuzzino</span>
+<span style="font-size: 14px; color: #9A9C96">Robotics for harsh environments</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 15px">
+<a href="#robots" style="padding: 12px 10px">Robots</a>
+<a href="#challenges" style="padding: 12px 10px">Challenges</a>
+<a href="#experience" style="padding: 12px 10px">Experience</a>
+<a href="#publications" style="padding: 12px 10px">Publications</a>
+<a href="#contact" style="padding: 12px 10px">Contact</a>
+</nav>
+</header>
+
+<section id="top" class="pad" style="max-width: 1240px; margin: 0 auto; padding: 48px 40px 88px">
+<p style="margin: 0 0 18px; display: flex; align-items: center; gap: 10px; font-size: 15px; color: #C9CBC4">
+<span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: {{accent}}; flex: none"></span>
+Postdoctoral Research Fellow at CERN, Geneva
+</p>
+<h1 style="margin: 0; max-width: 1100px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(52px, 7.6vw, 116px); line-height: 0.95; letter-spacing: -0.02em; text-wrap: balance">Paolo Francesco Scaramuzzino</h1>
+<div style="margin-top: 32px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px 64px">
+<div style="max-width: 700px">
+<p style="margin: 0; font-size: clamp(19px, 2vw, 23px); line-height: 1.45; color: #D8D6CF; text-wrap: pretty">I build robots that work where people’s access is restricted. At CERN I coordinate the robotics activity of the EP R&amp;D detector-mechanics programme, where my team develops an indoor airship, quadrupeds, a swarm of mini-robots and a heavy-payload arm to inspect, map and work inside the LHC experimental caverns.</p>
+<p style="margin: 16px 0 0; color: #9A9C96">Aerospace engineer by training: PhD in helicopter flight dynamics and simulation (TU Delft and Politecnico di Milano), then rotorcraft systems engineering at Leonardo Helicopters.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a class="btn" href="#challenges" style="padding: 14px 24px; border-radius: 999px; background: {{accent}}; color: #0F1110; font-weight: 600; font-size: 16px">Explore the challenges</a>
+<a class="ghost" href="#robots" style="padding: 13px 23px; border-radius: 999px; border: 1px solid #3C423B; color: #EEECE6; font-weight: 500; font-size: 16px">Meet the robots</a>
+</div>
+</div>
+<figure style="margin: 48px 0 0">
+<div style="position: relative; background: #121412; border: 1px solid #262A25; border-radius: 18px; overflow: hidden">
+<svg viewBox="0 0 1160 480" role="img" aria-label="Schematic cross-section of an underground experimental cavern with the detector in the middle: a helium airship flies on the left, a quadruped robot walks the floor, an industrial robot arm places a detector module against the detector, and three mini-robots explore a service tunnel under the floor, linked by a mesh network to a gateway robot" style="display: block; width: 100%; height: auto">
+<defs>
+<linearGradient id="cav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: #272C26"></stop><stop offset="1" style="stop-color: #161915"></stop></linearGradient>
+<linearGradient id="env" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: #E6E4DE"></stop><stop offset="1" style="stop-color: #858A82"></stop></linearGradient>
+</defs>
+<path d="M60 420 L60 170 Q580 -10 1100 170 L1100 420 Z" style="fill: url(#cav); stroke: #353B34; stroke-width: 2"></path>
+<rect x="815" y="0" width="100" height="120" style="fill: #272C26"></rect>
+<line x1="815" y1="0" x2="815" y2="98" style="stroke: #353B34; stroke-width: 2"></line>
+<line x1="915" y1="0" x2="915" y2="117" style="stroke: #353B34; stroke-width: 2"></line>
+<rect x="60" y="384" width="1040" height="36" style="fill: #1C201B"></rect>
+<line x1="60" y1="384" x2="1100" y2="384" style="stroke: #3C423B; stroke-width: 2"></line>
+<rect x="880" y="384" width="40" height="52" style="fill: #1C201B"></rect>
+<rect x="880" y="436" width="220" height="34" rx="6" style="fill: #1C201B; stroke: #353B34; stroke-width: 2"></rect>
+<line x1="882" y1="384" x2="918" y2="384" style="stroke: #1C201B; stroke-width: 3"></line>
+<path d="M300 398 L700 398" style="fill: none; stroke: {{accent}}; stroke-width: 2; stroke-dasharray: 6 9; opacity: 0.55"></path>
+<circle cx="340" cy="398" r="3.5" style="fill: {{accent}}"></circle>
+<circle cx="560" cy="398" r="3.5" style="fill: {{accent}}"></circle>
+<rect x="480" y="366" width="36" height="18" style="fill: #353B34"></rect>
+<rect x="604" y="366" width="36" height="18" style="fill: #353B34"></rect>
+<polygon points="682.0,298.5 610.5,370.0 509.5,370.0 438.0,298.5 438.0,197.5 509.5,126.0 610.5,126.0 682.0,197.5" style="fill: #2D322C; stroke: #4A5149; stroke-width: 2"></polygon>
+<polygon points="659.8,289.3 601.3,347.8 518.7,347.8 460.2,289.3 460.2,206.7 518.7,148.2 601.3,148.2 659.8,206.7" style="fill: #232722; stroke: #3C423B; stroke-width: 1.5"></polygon>
+<polygon points="632.1,277.8 589.8,320.1 530.2,320.1 487.9,277.8 487.9,218.2 530.2,175.9 589.8,175.9 632.1,218.2" style="fill: #2D322C; stroke: #3C423B; stroke-width: 1.5"></polygon>
+<polygon points="606.2,267.1 579.1,294.2 540.9,294.2 513.8,267.1 513.8,228.9 540.9,201.8 579.1,201.8 606.2,228.9" style="fill: #1B1E1A; stroke: #3C423B; stroke-width: 1.5"></polygon>
+<g style="stroke: #3C423B; stroke-width: 2">
+<line x1="606.2" y1="248.0" x2="682.0" y2="248.0"></line>
+<line x1="592.7" y1="280.7" x2="646.2" y2="334.2"></line>
+<line x1="560.0" y1="294.2" x2="560.0" y2="370.0"></line>
+<line x1="527.3" y1="280.7" x2="473.8" y2="334.2"></line>
+<line x1="513.8" y1="248.0" x2="438.0" y2="248.0"></line>
+<line x1="527.3" y1="215.3" x2="473.8" y2="161.8"></line>
+<line x1="560.0" y1="201.8" x2="560.0" y2="126.0"></line>
+<line x1="592.7" y1="215.3" x2="646.2" y2="161.8"></line>
+</g>
+<circle cx="560" cy="248" r="15" style="fill: #0F1110; stroke: {{accent}}; stroke-width: 3"></circle>
+
+<path d="M100 300 C 108 246, 140 206, 180 190" style="fill: none; stroke: {{accent}}; stroke-width: 2; stroke-dasharray: 5 8; opacity: 0.6"></path>
+<circle cx="104" cy="268" r="3.5" style="fill: {{accent}}"></circle>
+<circle cx="128" cy="222" r="3.5" style="fill: {{accent}}"></circle>
+<polygon points="198,176 172,158 182,186" style="fill: #9A9C96"></polygon>
+<polygon points="198,196 172,214 182,186" style="fill: #7A8078"></polygon>
+<ellipse cx="270" cy="186" rx="88" ry="27" style="fill: url(#env)"></ellipse>
+<ellipse cx="258" cy="175" rx="58" ry="7" style="fill: #FFFFFF; opacity: 0.28"></ellipse>
+<line x1="230" y1="211" x2="230" y2="219" style="stroke: #5A6259; stroke-width: 2"></line>
+<line x1="310" y1="211" x2="310" y2="219" style="stroke: #5A6259; stroke-width: 2"></line>
+<circle cx="230" cy="221" r="5" style="fill: #5A6259"></circle>
+<circle cx="310" cy="221" r="5" style="fill: #5A6259"></circle>
+<rect x="252" y="211" width="36" height="13" rx="3" style="fill: #3A403A; stroke: #5A6259; stroke-width: 1.5"></rect>
+<circle cx="270" cy="228" r="4" style="fill: {{accent}}"></circle>
+
+<polyline points="196,346 186,366 196,384" style="fill: none; stroke: #6A7068; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round"></polyline>
+<polyline points="256,346 246,366 256,384" style="fill: none; stroke: #6A7068; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round"></polyline>
+<rect x="168" y="322" width="112" height="28" rx="10" style="fill: #C9CBC4"></rect>
+<rect x="176" y="322" width="96" height="6" rx="3" style="fill: #E6E4DE"></rect>
+<rect x="196" y="308" width="40" height="14" rx="3" style="fill: #3A403A; stroke: #5A6259; stroke-width: 1.5"></rect>
+<circle cx="226" cy="315" r="3" style="fill: {{accent}}"></circle>
+<rect x="270" y="326" width="26" height="20" rx="7" style="fill: #D8D6CF"></rect>
+<rect x="274" y="316" width="14" height="10" rx="3" style="fill: #5A6259"></rect>
+<circle cx="290" cy="334" r="3" style="fill: {{accent}}"></circle>
+<polyline points="184,346 172,366 184,384" style="fill: none; stroke: #B9BDB5; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round"></polyline>
+<polyline points="268,346 256,366 268,384" style="fill: none; stroke: #B9BDB5; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round"></polyline>
+
+<rect x="720" y="346" width="60" height="38" style="fill: #3A403A"></rect>
+<rect x="720" y="346" width="60" height="5" style="fill: #4E554D"></rect>
+<rect x="730" y="326" width="40" height="22" rx="6" style="fill: #C9CBC4"></rect>
+<line x1="750" y1="332" x2="790" y2="250" style="stroke: #C9CBC4; stroke-width: 16; stroke-linecap: round"></line>
+<line x1="790" y1="250" x2="730" y2="236" style="stroke: #C9CBC4; stroke-width: 12; stroke-linecap: round"></line>
+<line x1="730" y1="236" x2="716" y2="240" style="stroke: #C9CBC4; stroke-width: 8; stroke-linecap: round"></line>
+<line x1="714" y1="230" x2="706" y2="230" style="stroke: #C9CBC4; stroke-width: 4; stroke-linecap: round"></line>
+<line x1="714" y1="250" x2="706" y2="250" style="stroke: #C9CBC4; stroke-width: 4; stroke-linecap: round"></line>
+<rect x="688" y="226" width="20" height="28" rx="2" style="fill: {{accent}}"></rect>
+<circle cx="750" cy="332" r="10" style="fill: #0F1110; stroke: {{accent}}; stroke-width: 3"></circle>
+<circle cx="790" cy="250" r="9" style="fill: #0F1110; stroke: {{accent}}; stroke-width: 3"></circle>
+<circle cx="730" cy="236" r="7" style="fill: #0F1110; stroke: {{accent}}; stroke-width: 3"></circle>
+
+<g style="fill: none; stroke: {{accent}}; stroke-width: 1.5; stroke-dasharray: 4 5; opacity: 0.8">
+<line x1="856" y1="354" x2="936" y2="439"></line>
+<line x1="936" y1="439" x2="996" y2="439"></line>
+<line x1="996" y1="439" x2="1056" y2="439"></line>
+</g>
+<g transform="translate(850 -85)">
+<rect x="0" y="449" width="24" height="8" rx="3" style="fill: #C9CBC4"></rect>
+<rect x="20" y="446" width="9" height="7" rx="2" style="fill: #D8D6CF"></rect>
+<circle cx="27" cy="449.5" r="1.6" style="fill: {{accent}}"></circle>
+<g style="stroke: #9A9C96; stroke-width: 2; stroke-linecap: round"><line x1="4" y1="457" x2="2" y2="469"></line><line x1="9" y1="457" x2="11" y2="469"></line><line x1="16" y1="457" x2="14" y2="469"></line><line x1="21" y1="457" x2="23" y2="469"></line><line x1="6" y1="449" x2="6" y2="440"></line></g>
+<circle cx="6" cy="439" r="2.5" style="fill: {{accent}}"></circle>
+</g>
+<g transform="translate(930 0)">
+<rect x="0" y="449" width="24" height="8" rx="3" style="fill: #C9CBC4"></rect>
+<rect x="20" y="446" width="9" height="7" rx="2" style="fill: #D8D6CF"></rect>
+<circle cx="27" cy="449.5" r="1.6" style="fill: {{accent}}"></circle>
+<g style="stroke: #9A9C96; stroke-width: 2; stroke-linecap: round"><line x1="4" y1="457" x2="2" y2="469"></line><line x1="9" y1="457" x2="11" y2="469"></line><line x1="16" y1="457" x2="14" y2="469"></line><line x1="21" y1="457" x2="23" y2="469"></line><line x1="6" y1="449" x2="6" y2="440"></line></g>
+<circle cx="6" cy="439" r="2.5" style="fill: {{accent}}"></circle>
+</g>
+<g transform="translate(990 0)">
+<rect x="0" y="449" width="24" height="8" rx="3" style="fill: #C9CBC4"></rect>
+<rect x="20" y="446" width="9" height="7" rx="2" style="fill: #D8D6CF"></rect>
+<circle cx="27" cy="449.5" r="1.6" style="fill: {{accent}}"></circle>
+<g style="stroke: #9A9C96; stroke-width: 2; stroke-linecap: round"><line x1="4" y1="457" x2="2" y2="469"></line><line x1="9" y1="457" x2="11" y2="469"></line><line x1="16" y1="457" x2="14" y2="469"></line><line x1="21" y1="457" x2="23" y2="469"></line><line x1="6" y1="449" x2="6" y2="440"></line></g>
+<circle cx="6" cy="439" r="2.5" style="fill: {{accent}}"></circle>
+</g>
+<g transform="translate(1050 0)">
+<rect x="0" y="449" width="24" height="8" rx="3" style="fill: #C9CBC4"></rect>
+<rect x="20" y="446" width="9" height="7" rx="2" style="fill: #D8D6CF"></rect>
+<circle cx="27" cy="449.5" r="1.6" style="fill: {{accent}}"></circle>
+<g style="stroke: #9A9C96; stroke-width: 2; stroke-linecap: round"><line x1="4" y1="457" x2="2" y2="469"></line><line x1="9" y1="457" x2="11" y2="469"></line><line x1="16" y1="457" x2="14" y2="469"></line><line x1="21" y1="457" x2="23" y2="469"></line><line x1="6" y1="449" x2="6" y2="440"></line></g>
+<circle cx="6" cy="439" r="2.5" style="fill: {{accent}}"></circle>
+</g>
+
+</svg>
+<a class="rlab" href="#robot-airship" style="left: 23.3%; top: 28.3%; position: absolute; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px; border: 1px solid #3C423B; background: rgba(15, 17, 16, 0.86); color: #EEECE6; font: 500 14px/1.2 Inter, system-ui, sans-serif; white-space: nowrap"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: {{accent}}"></span>Airship</a>
+<a class="rlab" href="#robot-quadrupeds" style="left: 20%; top: 60.4%; position: absolute; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px; border: 1px solid #3C423B; background: rgba(15, 17, 16, 0.86); color: #EEECE6; font: 500 14px/1.2 Inter, system-ui, sans-serif; white-space: nowrap"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: {{accent}}"></span>Quadruped</a>
+<a class="rlab" href="#robot-arm" style="left: 69%; top: 42.7%; position: absolute; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px; border: 1px solid #3C423B; background: rgba(15, 17, 16, 0.86); color: #EEECE6; font: 500 14px/1.2 Inter, system-ui, sans-serif; white-space: nowrap"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: {{accent}}"></span>Robot arm</a>
+<a class="rlab" href="#robot-swarm" style="left: 68.1%; top: 94.2%; position: absolute; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px; border: 1px solid #3C423B; background: rgba(15, 17, 16, 0.86); color: #EEECE6; font: 500 14px/1.2 Inter, system-ui, sans-serif; white-space: nowrap"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: {{accent}}"></span>Mini-robot swarm</a>
+</div>
+</figure>
+<div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px 32px; border-top: 1px solid #262A25; padding-top: 28px">
+<div><div style="font-family: 'Instrument Serif', Georgia, serif; font-size: 48px; line-height: 1">10</div><div style="margin-top: 6px; font-size: 15px; color: #C9CBC4">test campaigns in the ALICE cavern, all inside their LHC technical stops</div></div>
+<div><div style="font-family: 'Instrument Serif', Georgia, serif; font-size: 48px; line-height: 1">12+ h</div><div style="margin-top: 6px; font-size: 15px; color: #C9CBC4">of flight for the robotic airship</div></div>
+<div><div style="font-family: 'Instrument Serif', Georgia, serif; font-size: 48px; line-height: 1">~5 cm</div><div style="margin-top: 6px; font-size: 15px; color: #C9CBC4">localisation accuracy with fiducial markers, checked against motion capture</div></div>
+<div><div style="font-family: 'Instrument Serif', Georgia, serif; font-size: 48px; line-height: 1">6</div><div style="margin-top: 6px; font-size: 15px; color: #C9CBC4">robots linked by a mobile mesh network in confined spaces</div></div>
+</div>
+</section>
+
+<section id="robots" class="pad sec" style="max-width: 1240px; margin: 0 auto; padding: 96px 40px; border-top: 1px solid #262A25">
+<h2 style="margin: 0 0 12px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 52px; line-height: 1.05">Four robots, one cavern</h2>
+<p style="margin: 0 0 40px; max-width: 700px; color: #C9CBC4">Each platform covers a different job: three inspect, monitor and collect data; one installs and handles detectors.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 24px">
+
+<article id="robot-airship" style="display: flex; flex-direction: column; background: #161916; border: 1px solid #262A25; border-radius: 18px; overflow: hidden">
+<img src="assets/img/airship-alice-cavern.jpg" alt="The silver airship flying in front of the red magnet doors of the ALICE detector" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 55%">
+<div style="padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 12px; flex: 1">
+<span style="font-size: 14px; color: #9A9C96">Inspection and mapping · flying</span>
+<h3 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.05"><a class="rname" href="cern.html#videos-airship" data-vid="videos-airship" data-dc-onclick="{{goVid}}" title="Watch the airship videos on the CERN page">Robotic airship<svg aria-hidden="true" viewBox="0 0 16 16" style="width: 0.42em; height: 0.42em; margin-left: 0.28em; vertical-align: 0.12em; fill: currentColor"><path d="M4 2.5v11l9-5.5z"/></svg></a></h3>
+<p style="margin: 0; color: #C9CBC4">An indoor helium airship that flies around the detector with a camera, a magnetic-field sensor and a radiation sensor. The team started from a contractor’s basic prototype, then redesigned the gondola and onboard hardware and wrote the control software.</p>
+<p style="margin: 0; font-size: 15px; color: #D8D6CF"><span style="color: #9A9C96">My part:</span> flight mechanics model and real-time simulation, system identification and parameter estimation, design and implementation of control laws on embedded computers and controllers, localisation, electronics integration and communication, payload integration, aerodynamic CFD, contract management.</p>
+</div>
+</article>
+
+<article id="robot-quadrupeds" style="display: flex; flex-direction: column; background: #161916; border: 1px solid #262A25; border-radius: 18px; overflow: hidden">
+<img src="assets/img/go2-cavern-floor.jpg" alt="A Unitree Go2 quadruped with its sensor payload walking on the cavern floor beside fiducial markers" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 62%">
+<div style="padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 12px; flex: 1">
+<span style="font-size: 14px; color: #9A9C96">Inspection and mapping · walking</span>
+<h3 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.05"><a class="rname" href="cern.html#videos-quadruped" data-vid="videos-quadruped" data-dc-onclick="{{goVid}}" title="Watch the quadruped videos on the CERN page">Inspection quadrupeds<svg aria-hidden="true" viewBox="0 0 16 16" style="width: 0.42em; height: 0.42em; margin-left: 0.28em; vertical-align: 0.12em; fill: currentColor"><path d="M4 2.5v11l9-5.5z"/></svg></a></h3>
+<p style="margin: 0; color: #C9CBC4">Commercial quadrupeds adapted for the cavern, carrying lidar, a camera, a radiation sensor and a 3D Hall sensor. Sensor streams and logging are tested in the cavern; mapping with SLAM comes next.</p>
+<p style="margin: 0; font-size: 15px; color: #D8D6CF"><span style="color: #9A9C96">My part:</span> payload integration and mounts, data acquisition, ROS 2.</p>
+</div>
+</article>
+
+<article id="robot-swarm" style="display: flex; flex-direction: column; background: #161916; border: 1px solid #262A25; border-radius: 18px; overflow: hidden">
+<img src="assets/img/quadruped-on-detector.jpg" alt="A small quadruped robot with an arm walking on the perforated metal surface inside the detector" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 55%">
+<div style="padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 12px; flex: 1">
+<span style="font-size: 14px; color: #9A9C96">Inspection · confined spaces</span>
+<h3 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.05"><a class="rname" href="cern.html#videos-mini-robots" data-vid="videos-mini-robots" data-dc-onclick="{{goVid}}" title="Watch the mini-robot videos on the CERN page">Mini-robot swarm<svg aria-hidden="true" viewBox="0 0 16 16" style="width: 0.42em; height: 0.42em; margin-left: 0.28em; vertical-align: 0.12em; fill: currentColor"><path d="M4 2.5v11l9-5.5z"/></svg></a></h3>
+<p style="margin: 0; color: #C9CBC4">Small quadrupeds that carry their own mobile mesh network, so they stay connected deep inside the detector where there is no CERN network coverage.</p>
+<p style="margin: 0; font-size: 15px; color: #D8D6CF"><span style="color: #9A9C96">My part:</span> I lead it: network architecture, software and control interface.</p>
+</div>
+</article>
+
+<article id="robot-arm" style="display: flex; flex-direction: column; background: #161916; border: 1px solid #262A25; border-radius: 18px; overflow: hidden">
+<img src="assets/img/arm-ams-layer0.jpg" alt="An industrial robot arm holding the octagonal AMS Layer-0 silicon detector" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 40%">
+<div style="padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 12px; flex: 1">
+<span style="font-size: 14px; color: #9A9C96">Installation and handling</span>
+<h3 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.05"><a class="rname" href="cern.html#videos-robot-arm" data-vid="videos-robot-arm" data-dc-onclick="{{goVid}}" title="Watch the robot arm videos on the CERN page">Heavy-payload robot arm<svg aria-hidden="true" viewBox="0 0 16 16" style="width: 0.42em; height: 0.42em; margin-left: 0.28em; vertical-align: 0.12em; fill: currentColor"><path d="M4 2.5v11l9-5.5z"/></svg></a></h3>
+<p style="margin: 0; color: #C9CBC4">An industrial arm for automated handling of large, fragile detectors, first used to move the AMS Layer-0 tracker through its test beam with 1.4 mm average precision.</p>
+<p style="margin: 0; font-size: 15px; color: #D8D6CF"><span style="color: #9A9C96">My part:</span> procurement; involved in the support design and its FEA; simulations in CoppeliaSim and ABB RobotStudio for trajectory optimisation.</p>
+</div>
+</article>
+</div>
+</section>
+
+<section id="challenges" class="pad sec" style="max-width: 1240px; margin: 0 auto; padding: 96px 40px; border-top: 1px solid #262A25">
+<h2 style="margin: 0 0 12px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 52px; line-height: 1.05">The hard parts, and how we solved them</h2>
+<p style="margin: 0 0 28px; max-width: 700px; color: #C9CBC4">A detector cavern combines the constraints of nuclear, offshore, mining and space robotics in one place. Pick a challenge to see what we built.</p>
+<div role="group" aria-label="Filter challenges by mission" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="3">
+<button type="button" class="nav-btn" data-dc-onclick="{{f.pick}}" aria-pressed="{{f.on}}" style="min-height: 44px; padding: 10px 18px; border-radius: 999px; border: 1px solid {{f.border}}; background: {{f.bg}}; color: {{f.col}}; font: 500 15px/1.2 Inter, system-ui, sans-serif; cursor: pointer">{{f.label}}</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div class="clist" style="flex: 1 1 330px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{items}}" as="c" hint-placeholder-count="7">
+<button type="button" class="ch" data-dc-onclick="{{c.pick}}" aria-pressed="{{c.on}}" style="display: block; width: 100%; text-align: left; padding: 16px 18px; border-radius: 12px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: #EEECE6; font: inherit; cursor: pointer">
+<span class="ct" style="display: block; font-family: 'Instrument Serif', Georgia, serif; font-size: 24px; line-height: 1.15; color: {{c.tcol}}">{{c.title}}</span>
+<span style="display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; color: #9A9C96">{{c.short}}</span>
+</button>
+</sc-for>
+</div>
+<article class="panel" aria-live="polite" style="flex: 999 1 540px; min-width: 0; position: sticky; top: 24px; padding: 28px; background: #161916; border: 1px solid #262A25; border-radius: 18px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: 14px">
+<span style="display: flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; background: #22261F; color: #EEECE6"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: {{whoDot}}"></span>{{curWho}}</span>
+<span style="padding: 4px 12px; border-radius: 999px; border: 1px solid #3C423B; color: #C9CBC4">{{curArea}}</span>
+<span style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9A9C96; white-space: nowrap">{{pos}}</span>
+</div>
+<h3 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.05">{{curTitle}}</h3>
+<div style="border-radius: 12px; overflow: hidden; background: #0B0C0B">
+<sc-if value="{{imgLocalisation}}" hint-placeholder-val="{{ true }}"><img src="assets/img/mocap-test-area.jpg" alt="Motion-capture test area with rows of fiducial markers on the floor and the airship" style="display: block; width: 100%; aspect-ratio: 16 / 8; object-fit: cover"></sc-if>
+<sc-if value="{{imgMagnetic}}" hint-placeholder-val="{{ false }}"><img src="assets/img/magnet-test-go2-motor.jpg" alt="Quadruped joint motor mounted on a rotary stage and torque sensor between the poles of the electromagnet" style="display: block; width: 100%; aspect-ratio: 16 / 8; object-fit: cover"></sc-if>
+<sc-if value="{{imgMesh}}" hint-placeholder-val="{{ false }}"><img src="assets/img/minirobots-round-access.jpg" alt="Mini-robots at a circular access opening inside the detector, next to a large metal duct" style="display: block; width: 100%; aspect-ratio: 16 / 8; object-fit: cover; object-position: 50% 50%"></sc-if>
+<sc-if value="{{imgRadiation}}" hint-placeholder-val="{{ false }}"><img src="assets/img/timepix-clusters.jpg" alt="Timepix3 frame with radiation clusters classified as heavy blob, straight track and curly track" style="display: block; width: 100%; aspect-ratio: 16 / 8; object-fit: contain; background: #FFFFFF"></sc-if>
+<sc-if value="{{imgHandling}}" hint-placeholder-val="{{ false }}"><img src="assets/img/arm-ams-test-beam.jpg" alt="Industrial robot arm holding the octagonal AMS Layer-0 detector under the overhead crane of an experimental hall" style="display: block; width: 100%; aspect-ratio: 16 / 8; object-fit: cover"></sc-if>
+<sc-if value="{{imgField}}" hint-placeholder-val="{{ false }}"><img src="assets/img/field-trajectories.jpg" alt="Two 3D flight trajectories coloured by measured magnetic field, with magnet on and off" style="display: block; width: 100%; aspect-ratio: 16 / 8; object-fit: contain; background: #FFFFFF"></sc-if>
+<sc-if value="{{imgWindows}}" hint-placeholder-val="{{ false }}"><img src="assets/img/cavern-camera-view.jpg" alt="Wide-angle view of the ALICE cavern from a fixed network camera" style="display: block; width: 100%; aspect-ratio: 16 / 8; object-fit: cover"></sc-if>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px 32px">
+<div style="flex: 1 1 240px; min-width: 0">
+<div style="font-size: 14px; color: #9A9C96; margin-bottom: 6px">Why it’s hard</div>
+<p style="margin: 0; color: #D8D6CF">{{curWhy}}</p>
+</div>
+<div style="flex: 1 1 240px; min-width: 0">
+<div style="font-size: 14px; color: #9A9C96; margin-bottom: 6px">Approach</div>
+<p style="margin: 0; color: #D8D6CF">{{curApproach}}</p>
+<sc-if value="{{imgMesh}}" hint-placeholder-val="{{ false }}"><button type="button" class="fig-thumb" data-dc-onclick="{{openFig}}" aria-label="Enlarge the network diagram" style="display: block; width: 100%; margin-top: 16px; padding: 0; border: 0; background: none; text-align: left; color: inherit; font: inherit; cursor: zoom-in"><span class="fig-frame" style="display: block; border-radius: 10px; overflow: hidden; border: 1px solid #262A25; background: #0F1110"><img src="assets/img/mesh-network-1200.jpg" alt="Diagram of six small quadruped robots in a confined passage, linked by a mesh of blue links. The gateway robot stands in a round access opening and sends a Wi-Fi uplink to the CERN network, which connects to a remote control station." style="display: block; width: 100%; aspect-ratio: 1200 / 645"></span><span style="display: block; margin-top: 8px; font-size: 14px; color: #9A9C96">Network diagram · click to enlarge</span></button></sc-if>
+</div>
+</div>
+<div>
+<div style="font-size: 14px; color: #9A9C96; margin-bottom: 10px">What we built</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{curImpl}}" as="i" hint-placeholder-count="4">
+<li style="display: flex; gap: 12px; align-items: baseline"><span aria-hidden="true" style="flex: none; width: 10px; height: 2px; background: {{accent}}; transform: translateY(-4px)"></span><span>{{i.t}}</span></li>
+</sc-for>
+</ul>
+</div>
+<p style="margin: 0; padding: 16px 18px; border-radius: 12px; background: #1C201B; color: #EEECE6"><span style="color: #9A9C96">Result: </span>{{curResult}}</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid #262A25; padding-top: 18px">
+<button type="button" class="nav-btn" data-dc-onclick="{{prev}}" style="min-height: 44px; padding: 10px 18px; border-radius: 999px; border: 1px solid #3C423B; background: transparent; color: #EEECE6; font: 500 15px/1.2 Inter, system-ui, sans-serif; cursor: pointer">← Previous</button>
+<button type="button" class="nav-btn" data-dc-onclick="{{next}}" style="min-height: 44px; padding: 10px 18px; border-radius: 999px; border: 1px solid #3C423B; background: transparent; color: #EEECE6; font: 500 15px/1.2 Inter, system-ui, sans-serif; cursor: pointer">Next challenge →</button>
+</div>
+</article>
+</div>
+<sc-if value="{{figOpen}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="Network diagram, enlarged" data-dc-onclick="{{closeFig}}" style="position: fixed; inset: 0; z-index: 50; background: rgba(8, 9, 8, 0.94); display: flex; align-items: center; justify-content: center; padding: 64px 16px 24px">
+<button type="button" data-dc-onclick="{{closeFig}}" aria-label="Close" style="position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; justify-content: center; flex: none; width: 48px; height: 48px; border-radius: 50%; border: 1px solid #3C423B; background: #161916; color: #EEECE6; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #EEECE6; stroke-width: 2; stroke-linecap: round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<div data-dc-onclick="{{stopFig}}" style="width: 100%; max-width: 1200px; display: flex; flex-direction: column; align-items: center; gap: 14px; cursor: default">
+<img src="assets/img/mesh-network-2480.jpg" alt="Diagram of six small quadruped robots in a confined passage, linked by a mesh of blue links. The gateway robot stands in a round access opening and sends a Wi-Fi uplink to the CERN network, which connects to a remote control station." style="display: block; max-width: 100%; max-height: 78vh; object-fit: contain; border-radius: 10px; background: #0F1110">
+<p style="margin: 0; text-align: center; font-size: 15px; color: #D8D6CF">How the mini-robot swarm stays connected: every robot relays traffic for the others over a mobile mesh, and a gateway robot at the access to the confined space bridges the mesh to the CERN network.</p>
+</div>
+</div>
+</sc-if>
+</section>
+
+<section id="experience" class="pad sec" style="max-width: 1240px; margin: 0 auto; padding: 96px 40px; border-top: 1px solid #262A25">
+<h2 style="margin: 0 0 32px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 52px; line-height: 1.05">Experience</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 28px 0; border-top: 1px solid #262A25">
+<span style="flex: 0 0 150px; font: 14px/1.9 'JetBrains Mono', monospace; color: #9A9C96; white-space: nowrap">2023 – now</span>
+<div style="flex: 1 1 480px; min-width: 0">
+<h3 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.1">Postdoctoral Research Fellow · CERN</h3>
+<p style="margin: 6px 0 0; color: #C9CBC4">Coordinator of Activity 2 (Robotics) of Work Package 4, Detector Mechanics, in the Experimental Physics R&amp;D programme. Team of three plus students; robots for inspection, mapping and detector handling in the LHC caverns.</p>
+</div>
+<a class="ghost" href="cern.html" style="align-self: center; padding: 11px 20px; border-radius: 999px; border: 1px solid #3C423B; font-size: 15px; white-space: nowrap">Read more →</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 28px 0; border-top: 1px solid #262A25">
+<span style="flex: 0 0 150px; font: 14px/1.9 'JetBrains Mono', monospace; color: #9A9C96; white-space: nowrap">2021 – 2023</span>
+<div style="flex: 1 1 480px; min-width: 0">
+<h3 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.1">System Engineer · Leonardo Helicopters</h3>
+<p style="margin: 6px 0 0; color: #C9CBC4">Aircraft Systems Integration department: rotor dynamics, stability analysis and validation of simulation models against flight-test data.</p>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 28px 0; border-top: 1px solid #262A25">
+<span style="flex: 0 0 150px; font: 14px/1.9 'JetBrains Mono', monospace; color: #9A9C96; white-space: nowrap">2017 – 2022</span>
+<div style="flex: 1 1 480px; min-width: 0">
+<h3 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.1">PhD in Aerospace Engineering · TU Delft and Politecnico di Milano</h3>
+<p style="margin: 6px 0 0; color: #C9CBC4">Marie Skłodowska-Curie researcher. Flight-simulator training for helicopter autorotation, with experiments on the SIMONA simulator and a research stay at the Max Planck Institute for Biological Cybernetics.</p>
+</div>
+<a class="ghost" href="phd.html" style="align-self: center; padding: 11px 20px; border-radius: 999px; border: 1px solid #3C423B; font-size: 15px; white-space: nowrap">Read more →</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 28px 0; border-top: 1px solid #262A25">
+<span style="flex: 0 0 150px; font: 14px/1.9 'JetBrains Mono', monospace; color: #9A9C96; white-space: nowrap">2016 – 2017</span>
+<div style="flex: 1 1 480px; min-width: 0">
+<h3 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.1">Structural Engineer · iChrome</h3>
+<p style="margin: 6px 0 0; color: #C9CBC4">FEM and CFD consulting for aerospace, nuclear and industrial clients, including the structural assessment of the ITER diamagnetic coil.</p>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 28px 0; border-top: 1px solid #262A25; border-bottom: 1px solid #262A25">
+<span style="flex: 0 0 150px; font: 14px/1.9 'JetBrains Mono', monospace; color: #9A9C96; white-space: nowrap">2010 – 2016</span>
+<div style="flex: 1 1 480px; min-width: 0">
+<h3 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.1">Education</h3>
+<p style="margin: 6px 0 0; color: #C9CBC4">MSc in Aeronautical and Aerospace Engineering, double degree from Politecnico di Milano and Politecnico di Torino through the Alta Scuola Politecnica (2016). BSc in Aerospace Engineering, Politecnico di Milano (2013).</p>
+</div>
+</div>
+</section>
+
+<section id="publications" class="pad sec" style="max-width: 1240px; margin: 0 auto; padding: 96px 40px; border-top: 1px solid #262A25">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; margin-bottom: 28px">
+<h2 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 52px; line-height: 1.05">Publications and talks</h2>
+<a href="https://orcid.org/0000-0002-2328-2640" style="padding: 10px 0; font-size: 15px; font-weight: 500">Full record on ORCID →</a>
+</div>
+<div style="font-size: 14px; color: #9A9C96; margin: 8px 0 4px">Robotics at CERN</div>
+<a class="pub" href="https://doi.org/10.3389/frobt.2026.1926428" style="display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 20px 0; border-top: 1px solid #262A25"><span style="flex: 0 0 60px; font: 14px/1.9 'JetBrains Mono', monospace; color: #9A9C96">2026</span><span style="flex: 1 1 520px; min-width: 0"><span class="pt" style="display: block; font-family: 'Instrument Serif', Georgia, serif; font-size: 24px; line-height: 1.2">Robotic airship for measurement and validation of a CERN detector stray magnetic field</span><span style="display: block; margin-top: 4px; font-size: 14px; color: #9A9C96">Mazzei, <span style="color: #EEECE6">Scaramuzzino</span>, Bernardi, Curti, Gargiulo · Frontiers in Robotics and AI</span></span></a>
+<a class="pub" href="https://doi.org/10.1016/j.mechatronics.2026.103576" style="display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 20px 0; border-top: 1px solid #262A25"><span style="flex: 0 0 60px; font: 14px/1.9 'JetBrains Mono', monospace; color: #9A9C96">2026</span><span style="flex: 1 1 520px; min-width: 0"><span class="pt" style="display: block; font-family: 'Instrument Serif', Georgia, serif; font-size: 24px; line-height: 1.2">Modeling mechanical disturbances induced by high intensity magnetic fields on electric motors</span><span style="display: block; margin-top: 4px; font-size: 14px; color: #9A9C96">Bernardi, Mazzei, <span style="color: #EEECE6">Scaramuzzino</span>, Gargiulo, Curti · Mechatronics</span></span></a>
+<a class="pub" href="https://doi.org/10.3390/robotics14120172" style="display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 20px 0; border-top: 1px solid #262A25"><span style="flex: 0 0 60px; font: 14px/1.9 'JetBrains Mono', monospace; color: #9A9C96">2025</span><span style="flex: 1 1 520px; min-width: 0"><span class="pt" style="display: block; font-family: 'Instrument Serif', Georgia, serif; font-size: 24px; line-height: 1.2">Experimental characterization of miniature DC motors for robotics in high magnetic field environments</span><span style="display: block; margin-top: 4px; font-size: 14px; color: #9A9C96">Mazzei, Bernardi, <span style="color: #EEECE6">Scaramuzzino</span>, Gargiulo, Curti · Robotics</span></span></a>
+<div style="font-size: 14px; color: #9A9C96; margin: 28px 0 4px">Helicopter flight dynamics and simulation</div>
+<a class="pub" href="https://doi.org/10.4050/JAHS.69.022007" style="display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 20px 0; border-top: 1px solid #262A25"><span style="flex: 0 0 60px; font: 14px/1.9 'JetBrains Mono', monospace; color: #9A9C96">2024</span><span style="flex: 1 1 520px; min-width: 0"><span class="pt" style="display: block; font-family: 'Instrument Serif', Georgia, serif; font-size: 24px; line-height: 1.2">Autorotation transfer of training: effects of helicopter dynamics</span><span style="display: block; margin-top: 4px; font-size: 14px; color: #9A9C96"><span style="color: #EEECE6">Scaramuzzino</span>, Pool, Pavel, Stroosma, Quaranta, Mulder · Journal of the American Helicopter Society</span></span></a>
+<a class="pub" href="https://doi.org/10.2514/1.C036217" style="display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 20px 0; border-top: 1px solid #262A25"><span style="flex: 0 0 60px; font: 14px/1.9 'JetBrains Mono', monospace; color: #9A9C96">2022</span><span style="flex: 1 1 520px; min-width: 0"><span class="pt" style="display: block; font-family: 'Instrument Serif', Georgia, serif; font-size: 24px; line-height: 1.2">Effects of helicopter dynamics on autorotation transfer of training</span><span style="display: block; margin-top: 4px; font-size: 14px; color: #9A9C96"><span style="color: #EEECE6">Scaramuzzino</span>, Pavel, Pool, Stroosma, Mulder, Quaranta · Journal of Aircraft</span></span></a>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 20px 0; border-top: 1px solid #262A25"><span style="flex: 0 0 60px; font: 14px/1.9 'JetBrains Mono', monospace; color: #9A9C96">2018–21</span><span style="flex: 1 1 520px; min-width: 0; color: #C9CBC4">Four papers at the European Rotorcraft Forum on simulator-based training, autorotative flare index, a computer-based hover trainer and extended-range offshore operations. <a href="phd.html" style="color: #EEECE6; border-bottom: 1px solid #3C423B">See the PhD page</a></span></div>
+
+<div style="font-size: 14px; color: #9A9C96; margin: 28px 0 4px">Talks and posters</div>
+<a class="pub" href="https://indico.cern.ch/event/1599906/" style="display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 20px 0; border-top: 1px solid #262A25"><span style="flex: 0 0 60px; font: 14px/1.9 'JetBrains Mono', monospace; color: #9A9C96">2026</span><span style="flex: 1 1 520px; min-width: 0"><span class="pt" style="display: block; font-family: 'Instrument Serif', Georgia, serif; font-size: 24px; line-height: 1.2">A mobile mesh network for confined space exploration with robotic swarms</span><span style="display: block; margin-top: 4px; font-size: 14px; color: #9A9C96">Talk · DRD8 collaboration meeting, Elba</span></span></a>
+<a class="pub" href="https://indico.cern.ch/event/1653495/" style="display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 20px 0; border-top: 1px solid #262A25"><span style="flex: 0 0 60px; font: 14px/1.9 'JetBrains Mono', monospace; color: #9A9C96">2026</span><span style="flex: 1 1 520px; min-width: 0"><span class="pt" style="display: block; font-family: 'Instrument Serif', Georgia, serif; font-size: 24px; line-height: 1.2">Robotics for detector interfaces and service architecture</span><span style="display: block; margin-top: 4px; font-size: 14px; color: #9A9C96">Talk with F. Mazzei and L. Bernardi · EP R&amp;D Day, CERN</span></span></a>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 20px 0; border-top: 1px solid #262A25"><span style="flex: 0 0 60px; font: 14px/1.9 'JetBrains Mono', monospace; color: #9A9C96">2025</span><span style="flex: 1 1 520px; min-width: 0"><span style="display: block; font-family: 'Instrument Serif', Georgia, serif; font-size: 24px; line-height: 1.2">Aerial robotic system for CERN experimental caverns</span><span style="display: block; margin-top: 4px; font-size: 14px; color: #9A9C96">Seminar with F. Mazzei · EP R&amp;D Seminar, CERN</span></span></div>
+<a class="pub" href="https://indico.cern.ch/event/1395929/contributions/5944797/attachments/2859599/5002645/EP-R&amp;D_Day_24_Poster.pdf" style="display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 20px 0; border-top: 1px solid #262A25; border-bottom: 1px solid #262A25"><span style="flex: 0 0 60px; font: 14px/1.9 'JetBrains Mono', monospace; color: #9A9C96">2024</span><span style="flex: 1 1 520px; min-width: 0"><span class="pt" style="display: block; font-family: 'Instrument Serif', Georgia, serif; font-size: 24px; line-height: 1.2">Future robotic residents in experimental caverns</span><span style="display: block; margin-top: 4px; font-size: 14px; color: #9A9C96">Poster with L. Bernardi, F. Mazzei, C. Gargiulo, L. Teofili · EP R&amp;D Day, CERN</span></span></a>
+</section>
+
+<section id="about" class="pad sec" style="max-width: 1240px; margin: 0 auto; padding: 96px 40px; border-top: 1px solid #262A25; display: flex; flex-wrap: wrap; gap: 40px 80px">
+<div style="flex: 999 1 520px; min-width: 0">
+<h2 style="margin: 0 0 24px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 52px; line-height: 1.05">About</h2>
+<p style="margin: 0 0 18px; max-width: 660px; font-size: 19px; color: #D8D6CF">I came to robotics from aircraft. Ten years of flight dynamics, simulation and structural analysis taught me to model a vehicle, test it against reality and quantify how far to trust the model.</p>
+<p style="margin: 0; max-width: 660px; color: #C9CBC4">At CERN I apply that to robots that must work where people are limited: radiation, strong magnetic fields, tight spaces and no GPS. The goal is fewer people in harm’s way and inspection that can happen at any hour, including when nobody can enter the cavern.</p>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<img src="assets/img/profile-photo.jpg" alt="Paolo Francesco Scaramuzzino in a helmet in front of the ALICE detector" style="display: block; width: 100%; max-width: 380px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 72% 50%; border-radius: 16px; background: #161916">
+<div>
+<div style="font-size: 14px; color: #9A9C96; margin-bottom: 12px">Toolkit</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="padding: 4px 10px; border-radius: 6px; background: #22261F; font: 13px/1.5 'JetBrains Mono', monospace; color: #C9CBC4">Python</span>
+<span style="padding: 4px 10px; border-radius: 6px; background: #22261F; font: 13px/1.5 'JetBrains Mono', monospace; color: #C9CBC4">C++</span>
+<span style="padding: 4px 10px; border-radius: 6px; background: #22261F; font: 13px/1.5 'JetBrains Mono', monospace; color: #C9CBC4">MATLAB / Simulink</span>
+<span style="padding: 4px 10px; border-radius: 6px; background: #22261F; font: 13px/1.5 'JetBrains Mono', monospace; color: #C9CBC4">ROS 2</span>
+<span style="padding: 4px 10px; border-radius: 6px; background: #22261F; font: 13px/1.5 'JetBrains Mono', monospace; color: #C9CBC4">Unreal Engine</span>
+<span style="padding: 4px 10px; border-radius: 6px; background: #22261F; font: 13px/1.5 'JetBrains Mono', monospace; color: #C9CBC4">CATIA V5</span>
+<span style="padding: 4px 10px; border-radius: 6px; background: #22261F; font: 13px/1.5 'JetBrains Mono', monospace; color: #C9CBC4">ANSYS</span>
+<span style="padding: 4px 10px; border-radius: 6px; background: #22261F; font: 13px/1.5 'JetBrains Mono', monospace; color: #C9CBC4">CST Studio Suite</span>
+<span style="padding: 4px 10px; border-radius: 6px; background: #22261F; font: 13px/1.5 'JetBrains Mono', monospace; color: #C9CBC4">Nastran / Abaqus</span>
+<span style="padding: 4px 10px; border-radius: 6px; background: #22261F; font: 13px/1.5 'JetBrains Mono', monospace; color: #C9CBC4">Linux networking</span>
+</div>
+</div>
+<dl style="margin: 0; display: grid; grid-template-columns: minmax(0, 110px) minmax(0, 1fr); gap: 12px 20px; font-size: 16px">
+<dt style="color: #9A9C96">Languages</dt><dd style="margin: 0">Italian (native), English (C2), French (B2)</dd>
+<dt style="color: #9A9C96">Based in</dt><dd style="margin: 0">Geneva area</dd>
+</dl>
+</div>
+</section>
+
+<section id="contact" style="background: #161916; border-top: 1px solid #262A25">
+<div class="pad sec" style="max-width: 1240px; margin: 0 auto; padding: 104px 40px 88px">
+<h2 style="margin: 0; max-width: 920px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(44px, 6vw, 80px); line-height: 1.02; text-wrap: balance">Working on robots for extreme places? <em style="color: #9A9C96">Let’s talk.</em></h2>
+<div style="margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<a class="btn" href="{{mailHref}}" data-dc-onclick="{{emailMe}}" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 13px 24px; border-radius: 999px; background: {{accent}}; color: #0F1110; font: 600 16px/1.2 Inter, system-ui, sans-serif"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #0F1110; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>Email me</a>
+<button type="button" class="nav-btn" data-dc-onclick="{{copyEmail}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 12px 22px; border-radius: 999px; border: 1px solid #3C423B; background: transparent; color: #EEECE6; font: 500 16px/1.2 Inter, system-ui, sans-serif; cursor: pointer"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>{{copyLabel}}</button>
+</div>
+<sc-if value="{{showEmail}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 16px 0 0; font-size: 17px; color: #9A9C96">Address: <a href="{{mailHref}}" style="color: #EEECE6; border-bottom: 2px solid {{accent}}">{{email}}</a></p>
+</sc-if>
+<sc-if value="{{copyFailed}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 8px 0 0; font-size: 14px; color: #9A9C96">Your browser blocked copying here. Select the address above to copy it.</p>
+</sc-if>
+<sc-if value="{{hideEmail}}" hint-placeholder-val="{{ true }}">
+<p style="margin: 16px 0 0; font-size: 14px; color: #9A9C96">The address is put together only when you click, so spam bots can’t collect it.</p>
+</sc-if>
+<div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 16px">
+<a href="https://orcid.org/0000-0002-2328-2640" style="padding: 10px 0; color: #C9CBC4">ORCID</a>
+<a href="https://www.linkedin.com/in/paolo-francesco-scaramuzzino-952258105/" style="padding: 10px 0; color: #C9CBC4">LinkedIn</a>
+<a href="https://www.researchgate.net/profile/Paolo-Francesco-Scaramuzzino-2" style="padding: 10px 0; color: #C9CBC4">ResearchGate</a>
+<a href="https://github.com/pfr91" style="padding: 10px 0; color: #C9CBC4">GitHub</a>
+</div>
+</div>
+<footer class="pad" style="max-width: 1240px; margin: 0 auto; padding: 24px 40px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 14px; color: #9A9C96; border-top: 1px solid #262A25">
+<span>© 2026 Paolo Francesco Scaramuzzino</span>
+<a href="#top" style="padding: 4px 0; color: #9A9C96">Back to top ↑</a>
+</footer>
+</section>
+
+</div>
+</template>
+<script src="assets/js/morphdom.min.js"></script>
+<script src="assets/js/dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? "#FF6A3D";
+    const st = this.state || {};
+    const filter = st.filter || "all";
+    const AREA = { both: "Both missions", inspection: "Inspection and monitoring", handling: "Installation and handling" };
+    const C = [
+      { id: "localisation", area: "inspection", mine: true, who: "My work, with the team", title: "No GPS underground",
+        short: "The robots must work out where they are on their own.",
+        why: "The caverns are deep underground and full of steel, so there is no satellite positioning and radio positioning is unreliable. A robot flying near a detector needs its position to within a few centimetres.",
+        approach: "Fiducial markers laid out in the cavern are read by an onboard camera, which gives the robot its full position and orientation. Before flying, I tested the algorithms against ground truth from virtual cameras in a digital twin of the ALICE cavern.",
+        impl: ["Marker-based pose estimation running on the robot's onboard computer", "Digital twin of the ALICE cavern in Unreal Engine, built from CERN's engineering models", "Motion-capture test area with precise time synchronisation, bought through a call for tenders I ran", "Robot cameras calibrated in-house"],
+        result: "About 5 cm localisation accuracy with fiducial markers, checked against motion capture." },
+      { id: "magnetic", area: "both", mine: false, who: "Team work, I co-authored", title: "Magnetic fields that upset the motors",
+        short: "Stray fields push and twist the magnets inside actuators.",
+        why: "Detector magnets leave strong stray fields in the cavern. They act on the permanent magnets inside motors, and a quadruped joint motor stopped working at around 24 mT because its magnetic encoder failed.",
+        approach: "Characterise the motors in a laboratory magnet, then model the disturbance so the controller can predict it and compensate.",
+        impl: ["The airship's miniature DC motors tested in fields up to 0.4 T", "A real-time model of magnetic disturbance torques, validated on the quadruped's joint motor", "Encoder-free motor control so the quadruped keeps working in the cavern's background field", "Electromagnetic simulations in CST Studio Suite"],
+        result: "Published in Robotics (2025) and Mechatronics (2026). Next, during Long Shutdown 3: build the model into the quadruped's controller." },
+      { id: "mesh", area: "inspection", mine: true, who: "My work", title: "Confined spaces with no network",
+        short: "Small robots have to stay connected deep inside the detector.",
+        why: "Many places in and around the detector are narrow passages full of metal and outside CERN network coverage. Robots there still need to stream video and receive commands, and one lost link must not cut off the rest.",
+        approach: "A swarm of small quadrupeds that carry their own network: a mobile ad-hoc mesh in which every robot relays traffic for the others, joined to the CERN network through a gateway robot.",
+        impl: ["Mesh networking with B.A.T.M.A.N. advanced on Linux, designed for at least two independent paths between any two robots", "Small quadrupeds, at most 200 mm wide, with camera, 2D lidar and a two-joint arm", "Gateway with live video, telemetry and remote control through a desktop interface", "Proof of concept on low-cost robots, then moved to the final hardware"],
+        result: "Six-robot network running (milestone reached in July 2026) and a first deployment inside an ALICE confined space. Next: gateway failover, autonomous navigation and swarm behaviour." },
+      { id: "radiation", area: "inspection", mine: true, who: "My work", title: "Radiation limits human access",
+        short: "Every minute people spend in the cavern counts.",
+        why: "Ionising radiation in the experimental caverns limits how long people can stay. Inspections, and checks after an alarm, still mean sending someone in.",
+        approach: "Send robots instead, carrying a radiation sensor so that every measurement is tied to a place in the cavern.",
+        impl: ["Timepix3 pixel detector on board the airship and the quadrupeds", "Sensor mounts designed and 3D-printed for both robots", "Data-acquisition software in Python", "Readings logged together with the robot's position"],
+        result: "Sensor streams and logging validated in the ALICE cavern. The aim: less exposure for people, and inspection at any hour, including when nobody can enter." },
+      { id: "handling", area: "handling", mine: false, who: "Team work, I was involved", title: "Fragile, irreplaceable detectors",
+        short: "Moving a large silicon detector without a single bump.",
+        why: "AMS Layer-0, the upgrade of a detector on the International Space Station, has 768 silicon sensors joined by wire bonds. It had to be moved precisely through a test beam.",
+        approach: "Let an industrial robot arm do the handling, simulate the whole setup first and validate it with a mass dummy before touching the detector.",
+        impl: ["Heavy-payload industrial arm for the test beam (I managed the procurement)", "Support structure and end-effector designed and checked in ANSYS (I was involved)", "Kinematic and dynamic simulations and a virtual environment for the control code", "Tests with a mass simulator before the real detector"],
+        result: "Fully automated handling of AMS Layer-0 in its test beam in CERN's North Area, with 1.4 mm average measured precision." },
+      { id: "field", area: "inspection", mine: false, who: "Team work, I co-authored", title: "Knowing the field you fly in",
+        short: "Mapping the detector's stray magnetic field in 3D.",
+        why: "Simulations predict the stray field around the ALICE magnets, but they need checking, and nobody can walk the cavern with a probe while the magnets are on.",
+        approach: "Fly the airship with a three-axis Hall sensor and tie every reading to its position from the marker-based localisation.",
+        impl: ["Hall sensor, camera and radiation sensor in the airship's gondola", "Static and in-flight campaigns with the ALICE magnets on and off", "Measured field compared with simulation through a formal uncertainty budget"],
+        result: "Measurements agree with the simulation (R² 0.86 to 0.98 on the transverse components). Published in Frontiers in Robotics and AI (2026)." },
+      { id: "windows", area: "both", mine: true, who: "My work", title: "Short access windows",
+        short: "Every test has to fit inside an LHC technical stop.",
+        why: "The caverns are open only during LHC technical stops, which are short and shared with many teams. Robots also need safety approval before they can operate there.",
+        approach: "Plan campaigns tightly around the stops, prepare the safety case early, and instrument the cavern so tests can be watched and recorded remotely.",
+        impl: ["Campaign schedule tied to the LHC technical stops", "Risk assessment and safety approval for robot operations in the caverns", "Network camera system covering the ALICE cavern, streaming live", "Coordination with ALICE technical coordination, the Beams Department robotics group, and radiation-protection and safety teams"],
+        result: "10 test campaigns in the ALICE cavern, every one completed inside its technical-stop window." }
+    ];
+    const list = filter === "all" ? C : C.filter((c) => c.area === filter || c.area === "both");
+    const cur = list.find((c) => c.id === st.sel) || list[0];
+    const idx = list.indexOf(cur);
+    const go = (d) => () => this.setState({ sel: list[(idx + d + list.length) % list.length].id });
+    const items = list.map((c) => {
+      const on = c.id === cur.id;
+      return { title: c.title, short: c.short, on, pick: () => this.setState({ sel: c.id }),
+        border: on ? accent : "#262A25", bg: on ? "#1C201B" : "transparent", tcol: on ? "#EEECE6" : "#C9CBC4" };
+    });
+    const filters = [
+      { id: "all", label: "All challenges" },
+      { id: "inspection", label: "Inspection and monitoring" },
+      { id: "handling", label: "Installation and handling" }
+    ].map((f) => {
+      const on = f.id === filter;
+      return { label: f.label, on, pick: () => this.setState({ filter: f.id }),
+        bg: on ? "#EEECE6" : "transparent", col: on ? "#0F1110" : "#C9CBC4", border: on ? "#EEECE6" : "#3C423B" };
+    });
+    const dec = (a) => a.slice().reverse().map((n) => String.fromCharCode(n)).join("");
+    const show = !!st.showEmail;
+    const addr = () => dec([111,108,111,97,112,111,110,105,122,122,117,109,97,114,97,99,115]) + String.fromCharCode(64) + dec([109,111,99,46,108,105,97,109,103]);
+    const email = show ? addr() : "";
+    return {
+      accent, items, filters,
+      curTitle: cur.title, curWhy: cur.why, curApproach: cur.approach, curResult: cur.result,
+      curImpl: cur.impl.map((t) => ({ t })), curArea: AREA[cur.area], curWho: cur.who,
+      whoDot: cur.mine ? accent : "#7A8078",
+      pos: (idx + 1) + " of " + list.length, prev: go(-1), next: go(1),
+      imgLocalisation: cur.id === "localisation", imgMagnetic: cur.id === "magnetic", imgMesh: cur.id === "mesh",
+      figOpen: !!st.figOpen, openFig: () => this.setState({ figOpen: true }), closeFig: () => this.setState({ figOpen: false }),
+      stopFig: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
+      imgRadiation: cur.id === "radiation", imgHandling: cur.id === "handling", imgField: cur.id === "field", imgWindows: cur.id === "windows",
+      showEmail: show, hideEmail: !show, email, mailHref: show ? "mailto:" + email : "#contact",
+      goVid: (ev) => { try { const id = ev.currentTarget.getAttribute("data-vid"); window.localStorage.setItem("pfs.scrollTo", JSON.stringify({ id: id, t: Date.now() })); } catch (x) {} },
+      emailMe: (ev) => { const e = addr(); try { ev.currentTarget.setAttribute("href", "mailto:" + e); } catch (x) {} if (!show) this.setState({ showEmail: true }); },
+      copyLabel: st.copied ? "Copied" : "Copy address",
+      copyFailed: !!st.copyFailed && !st.copied,
+      copyEmail: () => {
+        const e = addr();
+        const done = () => { this.setState({ showEmail: true, copied: true, copyFailed: false }); clearTimeout(this.copyTimer); this.copyTimer = setTimeout(() => this.setState({ copied: false }), 2500); };
+        const fail = () => this.setState({ showEmail: true, copyFailed: true });
+        let ok = false;
+        try {
+          const t = document.createElement("textarea");
+          t.value = e; t.setAttribute("readonly", "");
+          t.style.position = "fixed"; t.style.top = "0"; t.style.left = "0"; t.style.opacity = "0";
+          document.body.appendChild(t); t.focus(); t.select();
+          ok = document.execCommand("copy");
+          document.body.removeChild(t);
+        } catch (x) { ok = false; }
+        if (ok) { done(); return; }
+        try { navigator.clipboard.writeText(e).then(done, fail); } catch (x) { fail(); }
+      }
+    };
+  }
+}
+DCLite.mount(Component, {"accent": "#FF6A3D"});
+</script>
+</body>
+</html>
